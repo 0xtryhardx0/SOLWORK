@@ -319,10 +319,12 @@
   <section class="sandbox-section" id="sandbox-section">
     <div class="sandbox-container">
       <div class="sandbox-header-box">
-        <div class="sandbox-tag">LIVE INTERACTIVE PROTOCOL PREVIEW</div>
-        <h2 class="sandbox-title">Test Ground-Truth AI Verification in Real Time</h2>
-        <p class="sandbox-desc">Experience how SolWork’s non-custodial Anchor state machine validates human intelligence and settles micro-escrows in under 400 milliseconds.</p>
+        <div class="sandbox-tag">LIVE INTERACTIVE PROTOCOL VERIFICATION</div>
+        <h2 class="sandbox-title">Test Ground-Truth Artifact & AI Verification in Real Time</h2>
+        <p class="sandbox-desc">Run our real zero-dependency Python AST, Excel OOXML Formula, and Word Document verifier live right here — plus preview our Devnet Anchor escrow release flow.</p>
       </div>
+
+      <div id="live-artifact-verifier-root" style="margin-bottom: 24px;"></div>
 
       <div class="sandbox-simulator-card">
         <div class="sandbox-tab-bar">
@@ -1146,9 +1148,9 @@
         <div id="payout-opt-fiat" class="cashout-option" onclick="selectPayoutOption('fiat')">
           <div class="option-row">
             <span class="option-title">🇳🇬 Direct Bank Transfer (Naira)</span>
-            <span class="option-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);">Instant NGN</span>
+            <span class="option-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);">Devnet Preview</span>
           </div>
-          <span class="option-desc">Auto-convert USDC to Naira via Kotani Pay & MultiHopper B2B Gateway straight into your OPay, Kuda, PalmPay, or Bank account in 20s.</span>
+          <span class="option-desc">Devnet Preview — B2B Naira off-ramp via Kotani Pay &amp; MultiHopper activates on Pilot/Mainnet (direct SPL USDC works immediately).</span>
         </div>
       </div>
 
@@ -1158,8 +1160,8 @@
       <!-- FIAT OFF-RAMP DRAWER (When Fiat is Selected) -->
       <div id="fiat-offramp-drawer" class="fiat-drawer" style="display: none; margin-top: 14px; background: rgba(16, 185, 129, 0.04); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 12px; padding: 14px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-          <span style="font-size: 0.82rem; font-weight: 700; color: #10b981;">⚡ Kotani Pay & MultiHopper B2B Bank Payout</span>
-          <span style="font-size: 0.72rem; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 999px;">Rate: 1 USDC = ₦1,685.00</span>
+          <span style="font-size: 0.82rem; font-weight: 700; color: #10b981;">⚡ Kotani Pay &amp; MultiHopper Bank Payout (Devnet Preview)</span>
+          <span style="font-size: 0.72rem; color: #34d399; background: rgba(16,185,129,0.15); padding: 2px 8px; border-radius: 999px;">Est. Rate: 1 USDC = ₦1,685.00</span>
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
@@ -1250,7 +1252,7 @@
               <div style="font-size: 0.75rem; color: var(--text-muted);">COMPOSITE ACCURACY SCORE</div>
               <div id="oracle-composite-score" style="font-size: 1.6rem; font-weight: 800; color: #34d399;">95.4%</div>
             </div>
-            <span class="option-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.85rem; padding: 6px 12px;">VERIFIED PASS</span>
+            <span id="oracle-decision-badge" class="option-badge" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.85rem; padding: 6px 12px;">APPROVED</span>
           </div>
 
           <!-- Rubric Checklist -->
@@ -1260,12 +1262,12 @@
           <!-- Cryptographic Attestation Block -->
           <div style="margin-top: 14px; padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); border-radius: 8px; font-family: monospace; font-size: 0.68rem; color: #a78bfa;">
             <div>🔒 <strong>Ed25519 Oracle Attestation:</strong></div>
-            <div id="oracle-attestation-hash" style="color: var(--text-muted); word-break: break-all; margin-top: 2px;">5nKq8P2d9x7...a91f</div>
-            <div style="margin-top: 4px; color: #34d399;">⚡ Anchor Escrow Auto-Release Authorized</div>
+            <div id="oracle-attestation-hash" style="color: var(--text-muted); word-break: break-all; margin-top: 2px;">Pending signature...</div>
+            <div id="oracle-attestation-status" style="margin-top: 4px; color: #34d399;">⚡ Anchor Escrow Auto-Release Authorized</div>
           </div>
 
-          <button class="btn-confirm-cashout" style="margin-top: 16px; background: #10b981;" onclick="completeOracleVerification()">
-            Claim Earnings & Unlock Escrow ➔
+          <button id="btn-oracle-claim" class="btn-confirm-cashout" style="margin-top: 16px; background: #10b981;" onclick="completeOracleVerification()">
+            Claim Earnings &amp; Unlock Escrow ➔
           </button>
         </div>
       </div>
@@ -1463,7 +1465,7 @@
             <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.38-1.49-.38-2.24s.13-1.52.38-2.24V6.61H1.26C.46 8.23 0 10.06 0 12s.46 3.77 1.26 5.39l4.01-3.15z"/>
             <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.35 0 3.25 2.64 1.26 6.61l4.01 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
           </svg>
-          Continue with Google (Instant Invisible Wallet)
+          Continue with Google (Demo Embedded Wallet Preview — Turnkey MPC on Mainnet)
         </button>
 
         <div style="display: flex; align-items: center; margin: 14px 0 6px 0; text-align: center; color: var(--text-muted); font-size: 0.72rem;">
@@ -1537,20 +1539,24 @@
             <label class="form-label">Target Dataset Modality *</label>
             <div class="pilot-pills-row">
               <label class="pilot-choice-pill">
-                <input type="radio" name="pilot-modality" value="code" checked>
-                <span>💻 Code RLHF & Security</span>
+                <input type="radio" name="pilot-modality" value="code_rlhf" checked onchange="updatePilotEstimatePreview()">
+                <span>💻 Code RLHF &amp; Hidden Tests ($2.50/task)</span>
               </label>
               <label class="pilot-choice-pill">
-                <input type="radio" name="pilot-modality" value="audio">
-                <span>🎙️ African Speech & Dialects</span>
+                <input type="radio" name="pilot-modality" value="office_excel_docx" onchange="updatePilotEstimatePreview()">
+                <span>📊 Excel &amp; Word OOXML QA ($2.00/task)</span>
               </label>
               <label class="pilot-choice-pill">
-                <input type="radio" name="pilot-modality" value="vision">
-                <span>🚗 Vision & Bounding Box</span>
+                <input type="radio" name="pilot-modality" value="african_audio_dialect" onchange="updatePilotEstimatePreview()">
+                <span>🎙️ African Speech &amp; Dialects ($0.60/task)</span>
               </label>
               <label class="pilot-choice-pill">
-                <input type="radio" name="pilot-modality" value="adversarial">
-                <span>🛡️ Red-Teaming & Safety</span>
+                <input type="radio" name="pilot-modality" value="vision_qa" onchange="updatePilotEstimatePreview()">
+                <span>🚗 Vision &amp; Bounding Box ($0.45/task)</span>
+              </label>
+              <label class="pilot-choice-pill">
+                <input type="radio" name="pilot-modality" value="adversarial_redteam" onchange="updatePilotEstimatePreview()">
+                <span>🛡️ Red-Teaming &amp; Safety ($1.80/task)</span>
               </label>
             </div>
           </div>
@@ -1558,11 +1564,11 @@
           <div class="form-grid-2" style="margin-top: 14px;">
             <div class="form-group">
               <label class="form-label">Pilot Scope / Batch Size</label>
-              <select id="pilot-batch-size" class="form-input">
-                <option value="50">50 Benchmark Microtasks (Free Proof-of-Work)</option>
-                <option value="500">500 Milestone Tasks (~$250 USDC)</option>
-                <option value="2500">2,500 Full Dataset Batch (~$1,250 USDC)</option>
-                <option value="custom">Custom Enterprise Volume</option>
+              <select id="pilot-batch-size" class="form-input" onchange="updatePilotEstimatePreview()">
+                <option value="100">100 Tasks (Starter Verification Batch)</option>
+                <option value="250" selected>250 Tasks (Recommended 72h Pilot)</option>
+                <option value="500">500 Tasks (Production Evaluation Batch)</option>
+                <option value="1000">1,000 Tasks (Full Dataset Sprint)</option>
               </select>
             </div>
             <div class="form-group">
@@ -1570,8 +1576,23 @@
               <select id="pilot-timeline" class="form-input">
                 <option value="24h">&lt; 24 Hours (Fast Benchmark)</option>
                 <option value="48h">&lt; 48 Hours</option>
-                <option value="flexible">Flexible / Ongoing Stream</option>
+                <option value="72h" selected>&lt; 72 Hours (Full QA)</option>
               </select>
+            </div>
+          </div>
+
+          <div id="pilot-estimate-preview" class="escrow-summary-box" style="margin-top: 14px;">
+            <div class="calc-row">
+              <span style="color: var(--text-muted); font-size: 0.82rem;">Worker Pool Subtotal:</span>
+              <span id="pilot-est-subtotal" style="font-weight: 700;">$625.00 USDC</span>
+            </div>
+            <div class="calc-row">
+              <span style="color: var(--text-muted); font-size: 0.82rem;">SolWork Flat Protocol Fee (5%):</span>
+              <span id="pilot-est-fee" style="color: #10b981; font-weight: 700;">$31.25 USDC</span>
+            </div>
+            <div class="calc-row">
+              <span style="color: var(--text-muted); font-size: 0.82rem;">Savings vs 20% Legacy Vendor:</span>
+              <span id="pilot-est-savings" style="color: #34d399; font-weight: 700;">Save $93.75</span>
             </div>
           </div>
 
@@ -1589,11 +1610,9 @@
             </a>
           </div>
         </form>
-        <div id="pilot-success-banner" class="pilot-success-box hidden" style="margin-top: 16px; padding: 14px; background: rgba(20, 241, 149, 0.1); border: 1px solid var(--primary); border-radius: 10px; color: var(--text-primary); text-align: center;">
-          <div style="font-size: 1.15rem; margin-bottom: 4px;">🎉 Pilot Request Logged!</div>
-          <div style="font-size: 0.85rem; color: var(--text-secondary);">
-            Erioluwa Ayodeji (<a href="mailto:xxii.services@gmail.com" style="color: var(--primary);">xxii.services@gmail.com</a>) will reach out within 4 hours to initialize your Anchor test escrow vault.
-          </div>
+        <div id="pilot-success-banner" class="pilot-success-box hidden" style="margin-top: 16px; padding: 14px; background: rgba(20, 241, 149, 0.1); border: 1px solid var(--primary); border-radius: 10px; color: var(--text-primary); text-align: left;">
+          <div style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; text-align: center;">🎉 Pilot Quote &amp; Brief Ready!</div>
+          <div id="pilot-brief-output" style="font-size: 0.82rem; color: var(--text-secondary);"></div>
         </div>
       </div>
     </div>
@@ -1724,6 +1743,7 @@
 
   <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.min.js"></script>
   <script src="multihopper_client.js"></script>
+  <script src="verifier_sandbox.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

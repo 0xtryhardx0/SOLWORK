@@ -40,3 +40,4 @@
 | **Week 2** | **On-Chain AI Oracle** | Deploy Anchor Ed25519 signature verification program on Devnet. Prevent escrow payout without valid signed oracle receipt. |
 | **Week 3** | **Mainnet Deployment** | Deploy SolWork Anchor program to Solana Mainnet-Beta; seed initial $500 community bounty pool for RLHF tasks. |
 | **Week 4** | **Traction & Demo Video** | Onboard 250 Nigerian campus contributors (Unilag / LASU); execute 2,500 real microtasks; record 3-minute Colosseum walkthrough video and submit. |
+

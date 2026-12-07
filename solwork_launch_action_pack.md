@@ -6,6 +6,17 @@
 
 ---
 
+## 🧠 0. COMPETITIVE POSITIONING: WHY SOLWORK BEATS MERCOR, OUTLIER & ALIGNERR
+
+Legacy AI training platforms suffer from two opposite failure modes: **brutal worker friction** (unpaid 30-min AI webcam interviews, live screenshares, and blanket country geo-blocks) and **lazy AI-slop spam** when barriers are lowered. SolWork solves both at the protocol layer:
+
+1. **Paid 3-Minute Micro-Auditions (Zero Unpaid Interviews / Zero Webcam Anxiety):** Instead of unpaid 30-minute video screens, every skill track starts with one real 3-minute qualification task. Pass (`>= 85%`) and get paid immediately while unlocking the bounty pool.
+2. **Programmatic Artifact Verification + LLM-as-a-Judge (No Screenshares Required):** Contributors submit real work artifacts asynchronously. Before escrow release, SolWork runs deterministic verification (`.py` AST checks + isolated hidden `pytest`/unit suites, `.xlsx` formula XML verifying real `XLOOKUP`/`SUMIFS` instead of hardcoded numbers, `.docx` OOXML verifying Heading styles, Auto-TOC, and Track Changes) alongside our Multimodal LLM-as-a-Judge.
+3. **Pragmatic AI Policy (`AI-Assisted Allowed` vs. `Human-Grounded Only`):** Hosts tag engineering/frontier-failure tasks as `AI-Assisted Allowed` (use any copilot you want, as long as hidden tests pass and boilerplate AI slop is stripped) and tag native voice/vision/rationale tasks as `Human-Grounded Only`.
+4. **Direct Fast-Track Access + Rolling Honeypot Accuracy (Kills Geo-Blocks Forever):** No grindy multi-month tier ladders and no blanket country bans. Hidden ground-truth honeypots weighted 2× determine fast-track instant escrow release vs. spot-check review—putting builders in Lagos on an equal footing with San Francisco.
+
+---
+
 ## 🎯 1. SUPERTEAM NIGERIA INFILTRATION (Direct Telegram & X)
 
 > **Context**: Superteam NG is the primary gateway for Solana ecosystem grants, community spotlights, and venture backing in Nigeria. Do not send cold emails; post directly in the Telegram group or DM the core contributors.
@@ -16,19 +27,19 @@ Hey everyone & @SuperteamNG leads 👋
 
 I’m Erioluwa, a builder based here in Lagos.
 
-While memecoins get a lot of attention, the real life-changing utility of Solana in Nigeria is unblocking global earning for our devs, students, and digital workforce.
+While memecoins get a lot of attention, the real life-changing utility of Solana in Nigeria is unblocking global AI/engineering work for our devs, students, and technical workforce.
 
-Global platforms (Remotasks, Upwork, Scale AI) take 15–25% in fees, make people wait 7–14 days for bank clearances, and arbitrarily freeze Nigerian accounts.
+Global platforms (Outlier, DataAnnotation, Mercor, Upwork) geo-block Nigerian talent, force unpaid 30-minute webcam interviews and live screenshares, take 15–25% fees, and make people wait weeks for wire clearances.
 
 To fix this, I built SolWork v2 (https://solwork.vercel.app):
 - Invisible Web3: 1-Tap Google login (instant embedded Turnkey Solana keypair, zero seed phrase friction).
-- Autonomous AI Evaluation Oracle: Multimodal LLM-as-a-Judge audits submissions in 3s against host rubrics & negative constraints, issuing Ed25519 attestations to unlock on-chain Anchor escrows.
+- Paid 3-Min Micro-Auditions & Programmatic Artifact Verification: No webcam interviews or geo-blocks—our verifier deterministically checks real .py ASTs/hidden tests, .xlsx formula XML, and .docx styles alongside a Multimodal LLM-as-a-Judge in 3s, issuing Ed25519 attestations to unlock Solana Anchor escrows.
+- Output-Level Anti-Fraud: Pragmatic AI-assisted vs. human-grounded task policies + hidden honeypots replace lazy country bans.
 - Direct NGN Bank Payouts: Auto-converts USDC to Naira directly into OPay, Kuda, PalmPay, or GTBank in 20 seconds via Kotani Pay & MultiHopper B2B router.
-- Workers do Code RLHF (Python/Rust), computer vision labeling, and African language audio transcription.
 
-We are ready to onboard our first 500 Nigerian contributors. 
+We are ready to onboard our first 500 Nigerian contributors for Code RLHF (Python/Rust), office/data workflows, and African language audio tasks.
 
-Would love to hop on the upcoming Superteam Community Call for a 3-minute lightning demo or apply for an ecosystem micro-grant to seed the first worker bounty pool!
+Would love to hop on the upcoming Superteam Community Call for a 3-minute lightning demo or apply for an ecosystem micro-grant to seed the first paid micro-audition bounty pool!
 
 Demo link: https://solwork.vercel.app
 GitHub: https://github.com/0xtryhardx0/SOLWORK
@@ -36,26 +47,24 @@ GitHub: https://github.com/0xtryhardx0/SOLWORK
 
 ### B. High-Impact X (Twitter) Thread
 ```text
-1/5 Upwork takes 20% platform fees and makes Nigerians wait 7–14 days for bank clearances.
-Remotasks and PayPal arbitrarily freeze accounts.
+1/5 Global AI training platforms geo-block Nigeria, force unpaid webcam interviews & live screenshares, and take up to 20% in payment friction.
 
 We built @SolWork to fix this forever:
-Micro-jobs evaluated in 3 seconds by AI, with payments sent directly to your OPay, Kuda, or bank account in seconds. ⚡🇳🇬🧵👇
+Paid 3-minute micro-auditions, programmatic artifact + AI verification in 3 seconds, and instant payouts straight to your OPay, Kuda, or bank account. ⚡🇳🇬🧵👇
 
-2/5 The friction of Web3 in Africa was never the blockchain—it was usability:
-❌ Seed phrases scare regular students
-❌ Binance P2P has fraud & frozen accounts
-❌ Waiting weeks for foreign wires is painful
+2/5 The friction of Web3 & global work in Africa was never talent—it was access & rails:
+❌ Blanket country geo-blocks instead of real output verification
+❌ Unpaid 30-min AI interviews & screenshares
+❌ Seed phrases + Binance P2P fraud & 14-day bank delays
 
 SolWork v2 strips away every barrier.
 
 3/5 How SolWork works:
-1️⃣ Sign in with Google: Turnkey MPC automatically creates an embedded Solana wallet behind the scenes. Zero crypto knowledge needed.
-2️⃣ Complete tasks: African language audio transcription, Python/Rust code RLHF, and computer vision labeling.
+1️⃣ Sign in with Google: Turnkey MPC creates an embedded Solana wallet behind the scenes. Zero crypto friction.
+2️⃣ Pass a Paid 3-Min Micro-Audition: Prove skill by shipping real code, Excel models, or dialect audio—get paid for passing, unlock bounties immediately.
 
-4/5 The Magic: Autonomous AI Evaluation Oracle 🤖
-Our Multimodal LLM-as-a-Judge audits every submission against the host's exact rubric & negative constraints in 3 seconds.
-When verified, it generates an Ed25519 signature that unlocks the Solana Anchor escrow instantly.
+4/5 The Magic: Programmatic Verifier + Multimodal LLM-as-a-Judge 🤖
+Before hitting the LLM oracle, we deterministically audit .py ASTs & hidden tests, .xlsx formula XML, and .docx OOXML styles + negative constraints in 3 seconds—then issue an Ed25519 proof unlocking the Solana Anchor escrow. Output quality kills geo-blocks.
 
 5/5 The Payout:
 Click "Cash Out" ➔ Enter your OPay, Kuda, or GTBank account ➔ Money hits your phone via NIBSS in 20 seconds at ₦1,685/USDC.
@@ -72,19 +81,19 @@ cc: @SuperteamNG @Solana @solana_devs @aeyakovenko
 > **Goal**: Record this with QuickTime or Loom on your Mac. Post it on X and pin it to your profile.
 
 * **0:00 - 0:12 (The Problem)**:
-  * *Visual*: Split screen showing an Upwork / PayPal pending fee alert ("Pending clearing: 14 business days, Platform Fee: 20%").
-  * *Voiceover*: "Freelancers and AI data contributors in Africa lose up to 25% of their hard-earned money to banking delays, FX spreads, and platform fees. We built SolWork to fix that forever."
+  * *Visual*: Split screen showing a geo-blocked AI training signup / unpaid 30-min interview prompt + Upwork clearing delay ("Pending clearing: 14 business days, Fee: 20%").
+  * *Voiceover*: "AI platforms either geo-block African developers or waste weeks on unpaid webcam interviews, screenshares, and 20% banking delays. We built SolWork to replace gatekeeping with verifiable proof of work."
 * **0:13 - 0:25 (The Web2 Onboarding)**:
   * *Visual*: Switch to [https://solwork.vercel.app](https://solwork.vercel.app). Click **"Continue with Google"**. Show the instant 1-second login and display: *"Balance: $15.00 (~₦25,200)"*.
-  * *Voiceover*: "No seed phrases, no browser extensions. Sign in with Google, and SolWork generates an invisible Solana smart vault instantly."
-* **0:26 - 0:42 (The AI Evaluation Oracle)**:
-  * *Visual*: Open a Yoruba Audio Transcription or Python RLHF task. Click **"Submit & Verify"**.
-  * *Visual*: The **AI Evaluation Oracle modal** pops up. The purple/green radar scans for 2 seconds. The checklist ticks green: *Verbatim Transcription: ✓, No ChatGPT Markers: ✓, Score: 96.4%*.
-  * *Voiceover*: "Instead of waiting 2 weeks for a client to approve, our Multimodal AI Oracle grades your submission in 3 seconds against the client's rubric and cryptographically unlocks the Anchor escrow on Solana."
+  * *Voiceover*: "No seed phrases, no browser extensions. Sign in with Google, and SolWork generates an invisible Solana smart vault—and lets you start with a paid 3-minute micro-audition instead of an unpaid interview."
+* **0:26 - 0:42 (Programmatic Verifier + AI Evaluation Oracle)**:
+  * *Visual*: Submit a Python RLHF or Excel/Audio task. Click **"Submit & Verify"**.
+  * *Visual*: The **AI Evaluation Oracle modal** scans for 2 seconds. The checklist ticks green: *AST & Hidden Unit Tests: ✓, No AI Slop / Negative Constraints: ✓, Score: 96.4%*.
+  * *Voiceover*: "Instead of live screenshares or 2-week manual reviews, our deterministic verifier and Multimodal AI Oracle grade the actual artifact against the host's rubric in 3 seconds and cryptographically unlock the Anchor escrow on Solana."
 * **0:43 - 1:00 (The Instant Naira Bank Payout)**:
   * *Visual*: Click **Cash Out** ➔ Select **Direct Bank Transfer (Naira)** ➔ Type `8012345678` ➔ Select **OPay** ➔ Shows `₦25,200` ➔ Click **Confirm**.
   * *Visual*: MultiHopper routes the transfer in 2 seconds. Green banner pops up: *"₦25,200 transferred to your OPay account!"*
-  * *Voiceover*: "Direct to your OPay or Kuda bank account in under 30 seconds. Real work, real AI validation, instant local payouts. Test the live demo at solwork.vercel.app."
+  * *Voiceover*: "Direct to your OPay or Kuda bank account in under 30 seconds. Paid auditions, real verification, zero geo-blocks. Test the live demo at solwork.vercel.app."
 
 ---
 
@@ -94,9 +103,9 @@ cc: @SuperteamNG @Solana @solana_devs @aeyakovenko
 ```text
 Hey Allora team! 👋 
 
-I built SolWork (https://solwork.vercel.app) on Solana — an on-chain, non-custodial microtasking protocol connecting AI networks directly to thousands of English-fluent, STEM-educated contributors in Africa.
+I built SolWork (https://solwork.vercel.app) on Solana — a non-custodial evaluation & microtasking protocol connecting AI networks directly to vetted, STEM-educated contributors in Africa without geo-blocks or unpaid interview bloat.
 
-Tasks are escrowed in Anchor PDAs and settle in sub-second SPL USDC directly into worker wallets upon honeypot validation.
+Instead of relying on self-reported resumes, SolWork verifies real artifacts programmatically (AST + hidden unit tests, OOXML checks) paired with an LLM-as-a-Judge oracle and weighted honeypots, settling Anchor PDA escrows in sub-second SPL USDC.
 
 We’d love to run a small test batch evaluating Allora inference topic outputs or ground-truth feeds with our technical community. 
 
@@ -109,11 +118,11 @@ Who is the best person on the DevRel / partnerships team to coordinate a 5-minut
 ```text
 Hi Sean & Sahara AI Team,
 
-We built SolWork (https://solwork.vercel.app) — a non-custodial microtasking protocol built on Solana Anchor that connects AI labs directly to pre-screened developers and STEM annotators in Nigeria.
+We built SolWork (https://solwork.vercel.app) — a non-custodial AI evaluation & microtasking protocol built on Solana Anchor that unlocks vetted developers and STEM annotators in Nigeria using output-level verification instead of blanket country geo-blocks.
 
-Our PDA escrow vaults release task payouts in 400ms via SPL USDC upon milestone validation, completely bypassing the 15-25% remittance fees and account freezes of legacy platforms (Scale AI, Remotasks).
+Every submission passes deterministic artifact checks (Python AST/hidden tests, Excel formula XML, Word OOXML) plus a Multimodal LLM-as-a-Judge and 2x-weighted hidden honeypots—supporting both AI-Assisted Frontier-Failure engineering tasks and Human-Grounded native data tasks. Approved Anchor PDA vaults settle in 400ms via SPL USDC.
 
-We want to run an initial pilot evaluation batch or code RLHF dataset for Sahara at zero platform fee to prove our speed and label accuracy.
+We want to run an initial pilot evaluation batch or code RLHF dataset for Sahara at zero platform fee to prove our label accuracy and turnaround speed.
 
 Live Demo: https://solwork.vercel.app
 Anchor Contract (Devnet): D6Ft7B9d32DbEaGegkMtBwHaUqJsdGiiDvayiyHhSZPy

@@ -628,10 +628,10 @@ function skipTask() {
 function submitTask() {
   const input = document.getElementById('task-answer-input');
   if (!input || !input.value.trim()) {
-    alert('Please complete the task input before submitting.');
+    triggerHoneypotToast(false, 'Please complete the task input before submitting.');
     return;
   }
-  
+
   const answer = input.value.trim();
   const task = state.activeTask;
   const campaign = state.activeCampaign;
@@ -639,7 +639,8 @@ function submitTask() {
   pendingOracleSubmission = {
     answer,
     task,
-    campaign
+    campaign,
+    evalResult: null
   };
 
   // Launch the AI Evaluation Oracle Modal
@@ -656,22 +657,19 @@ function submitTask() {
   if (scanningBlock) scanningBlock.style.display = 'block';
   if (resultBlock) resultBlock.style.display = 'none';
   if (progressBar) progressBar.style.width = '25%';
-  if (stepText) stepText.innerText = 'Scanning submission against host rubric...';
+  if (stepText) stepText.textContent = 'Scanning submission against host rubric...';
 
-  // Step 2: Negative Constraint Audit
   setTimeout(() => {
     if (progressBar) progressBar.style.width = '65%';
-    if (stepText) stepText.innerText = 'Auditing negative constraints & AI synthetic hallucination markers...';
-  }, 700);
+    if (stepText) stepText.textContent = 'Auditing negative constraints & AI synthetic hallucination markers...';
+  }, 500);
 
-  // Step 3: Cryptographic Attestation
   setTimeout(() => {
     if (progressBar) progressBar.style.width = '92%';
-    if (stepText) stepText.innerText = 'Generating Ed25519 cryptographic oracle attestation...';
-  }, 1400);
+    if (stepText) stepText.textContent = 'Generating Ed25519 cryptographic oracle attestation...';
+  }, 1000);
 
-  // Asynchronously query live API evaluator
-  fetch('/api/evaluate', {
+  const evalPromise = fetch('/api/evaluate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -681,49 +679,86 @@ function submitTask() {
       submission: answer,
       workerAddress: state.walletAddress || 'worker_pda'
     })
-  }).then(r => r.json()).then(data => {
-    if (data && data.checklist) {
-      pendingOracleSubmission.evalResult = data;
-    }
-  }).catch(() => {});
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
 
-  // Finish evaluation & show results
-  setTimeout(() => {
+  const minAnimDelay = new Promise((resolve) => setTimeout(resolve, 1400));
+
+  Promise.all([evalPromise, minAnimDelay]).then(([evalData]) => {
+    if (!pendingOracleSubmission) return;
+    pendingOracleSubmission.evalResult = evalData;
+
     if (progressBar) progressBar.style.width = '100%';
     if (scanningBlock) scanningBlock.style.display = 'none';
     if (resultBlock) resultBlock.style.display = 'block';
 
-    const evalData = pendingOracleSubmission.evalResult;
     const checklistContainer = document.getElementById('oracle-rubric-checklist');
     if (checklistContainer) {
-      if (evalData && Array.isArray(evalData.checklist)) {
-        checklistContainer.innerHTML = evalData.checklist.map(item => `
-          <div class="${item.passed ? 'rubric-item-pass' : 'rubric-item-fail'}">
-            <span>${item.passed ? '✓' : '✗'}</span> <span>${item.rule} (${item.note})</span>
-          </div>
-        `).join('');
-      } else {
-        checklistContainer.innerHTML = `
-          <div class="rubric-item-pass"><span>✓</span> <span>Instruction Adherence: Verbatim audio transcription captured without filler removal</span></div>
-          <div class="rubric-item-pass"><span>✓</span> <span>Negative Constraint: Zero forbidden ChatGPT / synthetic hallucination patterns</span></div>
-          <div class="rubric-item-pass"><span>✓</span> <span>Dialect Verification: Native Nigerian Pidgin/Yoruba phonetic inflections retained</span></div>
-          <div class="rubric-item-pass"><span>✓</span> <span>Formatting: Correct timestamp bracket syntax [00:14] across all speech turns</span></div>
-        `;
+      checklistContainer.replaceChildren();
+      const items = (evalData && Array.isArray(evalData.checklist))
+        ? evalData.checklist
+        : [
+            { rule: 'Oracle API unavailable in static mode', passed: false, note: 'Deploy with /api/evaluate for live verification' }
+          ];
+      for (const item of items) {
+        const row = document.createElement('div');
+        row.className = item.passed ? 'rubric-item-pass' : 'rubric-item-fail';
+        const iconSpan = document.createElement('span');
+        iconSpan.textContent = item.passed ? '✓' : '✗';
+        const textSpan = document.createElement('span');
+        textSpan.textContent = `${item.rule} (${item.note || ''})`;
+        row.appendChild(iconSpan);
+        row.appendChild(textSpan);
+        checklistContainer.appendChild(row);
       }
     }
 
-    const dummyHash = evalData?.oracleSignature || ("5nKq" + Array.from({length: 28}, () => "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"[Math.floor(Math.random()*58)]).join('') + "...a91f");
-    const hashEl = document.getElementById('oracle-attestation-hash');
-    if (hashEl) hashEl.innerText = dummyHash;
-
+    const authorized = Boolean(evalData && evalData.escrowReleaseAuthorized);
     const scoreEl = document.getElementById('oracle-composite-score');
-    if (scoreEl) scoreEl.innerText = evalData?.compositeScore ? `${evalData.compositeScore}%` : "96.4%";
-  }, 2100);
+    if (scoreEl) {
+      scoreEl.textContent = evalData && typeof evalData.compositeScore === 'number' ? `${evalData.compositeScore}%` : '0.0%';
+      scoreEl.style.color = authorized ? '#34d399' : '#f87171';
+    }
+
+    const badgeEl = document.getElementById('oracle-decision-badge');
+    if (badgeEl) {
+      badgeEl.textContent = evalData?.decision || 'API_UNAVAILABLE';
+      badgeEl.style.color = authorized ? '#10b981' : '#f87171';
+      badgeEl.style.borderColor = authorized ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)';
+      badgeEl.style.background = authorized ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.15)';
+    }
+
+    const hashEl = document.getElementById('oracle-attestation-hash');
+    if (hashEl) {
+      if (evalData?.oracleSignature) {
+        hashEl.textContent = `${evalData.oracleSignature} (${evalData.signatureAlgorithm || 'Ed25519'} • ${evalData.keyMode || 'demo'} • ${evalData.evaluatorMode || 'deterministic'})`;
+      } else {
+        hashEl.textContent = 'Live /api/evaluate endpoint required for cryptographic signature.';
+      }
+    }
+
+    const statusEl = document.getElementById('oracle-attestation-status');
+    if (statusEl) {
+      statusEl.textContent = authorized
+        ? '⚡ Anchor Escrow Release Authorized'
+        : '⚠ Escrow Locked — Revise submission to meet rubric threshold (>= 70%)';
+      statusEl.style.color = authorized ? '#34d399' : '#f87171';
+    }
+
+    const claimBtn = document.getElementById('btn-oracle-claim');
+    if (claimBtn) {
+      claimBtn.textContent = authorized
+        ? 'Claim Earnings & Unlock Escrow ➔'
+        : 'Close & Revise Submission';
+      claimBtn.style.background = authorized ? '#10b981' : '#ef4444';
+    }
+  });
 }
 
 function completeOracleVerification() {
   if (!pendingOracleSubmission) return;
-  const { answer, task, campaign } = pendingOracleSubmission;
+  const { answer, task, campaign, evalResult } = pendingOracleSubmission;
 
   // Close AI Oracle Modal
   const modal = document.getElementById('ai-oracle-modal');
@@ -732,18 +767,24 @@ function completeOracleVerification() {
     modal.style.display = 'none';
   }
 
-  // Update Balances
+  if (!evalResult || !evalResult.escrowReleaseAuthorized) {
+    triggerHoneypotToast(false, 'Submission failed rubric check. Edit and resubmit to unlock escrow.');
+    pendingOracleSubmission = null;
+    return;
+  }
+
+  // Update Balances only when authorized
   state.totalTasksCompleted++;
   state.pendingBalance += campaign.rate;
   state.withdrawableBalance += campaign.rate;
 
   triggerHoneypotToast(true, `+$${campaign.rate.toFixed(2)} USDC unlocked from Anchor Escrow!`);
-  logToTerminalStream(`[AI Oracle Arbiter] Attestation Validated: +$${campaign.rate.toFixed(2)} USDC released to worker PDA.`);
+  logToTerminalStream(`[AI Oracle Arbiter] Ed25519 Attestation Validated: +$${campaign.rate.toFixed(2)} USDC released to worker PDA.`);
   if (typeof playSfx === 'function') playSfx('success');
 
-  // Persist submission and stats to SQL Backend / Local registry
-  if (state.fullWalletAddress) {
-    fetch(`${API_BASE_URL}/tasks/submit`, {
+  // Persist submission and stats to Express SQL Backend (when running) or Local registry
+  if (state.fullWalletAddress && EXPRESS_BACKEND_URL) {
+    fetch(`${EXPRESS_BACKEND_URL}/tasks/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -756,8 +797,7 @@ function completeOracleVerification() {
       if (data && data.user) {
         applyUserSession(data.user);
       }
-    }).catch(err => {
-      console.warn("Offline or static host, updating local user registry:", err);
+    }).catch(() => {
       if (state.userEmail) {
         const u = getOrCreateLocalUser(state.userEmail, state.authRole);
         u.tasks_completed = state.totalTasksCompleted;
@@ -766,6 +806,12 @@ function completeOracleVerification() {
         applyUserSession(u);
       }
     });
+  } else if (state.userEmail) {
+    const u = getOrCreateLocalUser(state.userEmail, state.authRole);
+    u.tasks_completed = state.totalTasksCompleted;
+    u.balance = parseFloat((u.balance + campaign.rate).toFixed(2));
+    u.accuracy = parseFloat(state.accuracy.toFixed(1));
+    applyUserSession(u);
   }
 
   const input = document.getElementById('task-answer-input');
@@ -1294,6 +1340,32 @@ function closeInvestorModal() {
   if (modal) modal.classList.add('hidden');
 }
 
+const PILOT_UNIT_RATES = {
+  code_rlhf: 2.5,
+  office_excel_docx: 2.0,
+  african_audio_dialect: 0.6,
+  vision_qa: 0.45,
+  adversarial_redteam: 1.8
+};
+
+function updatePilotEstimatePreview() {
+  const modalityEl = document.querySelector('input[name="pilot-modality"]:checked');
+  const modality = modalityEl ? modalityEl.value : 'code_rlhf';
+  const taskCount = parseInt(document.getElementById('pilot-batch-size')?.value || '250', 10) || 250;
+  const unitRate = PILOT_UNIT_RATES[modality] || 2.5;
+  const subtotal = taskCount * unitRate;
+  const solworkFee = subtotal * 0.05;
+  const legacyFee = subtotal * 0.20;
+  const savings = legacyFee - solworkFee;
+
+  const subEl = document.getElementById('pilot-est-subtotal');
+  const feeEl = document.getElementById('pilot-est-fee');
+  const savEl = document.getElementById('pilot-est-savings');
+  if (subEl) subEl.textContent = `$${subtotal.toFixed(2)} USDC`;
+  if (feeEl) feeEl.textContent = `$${solworkFee.toFixed(2)} USDC`;
+  if (savEl) savEl.textContent = `Save $${savings.toFixed(2)}`;
+}
+
 // 10B. INSTANT AI LAB PILOT MODAL & DISPATCH
 function openPilotModal() {
   if (typeof playSfx === 'function') playSfx('click');
@@ -1304,6 +1376,7 @@ function openPilotModal() {
     const banner = document.getElementById('pilot-success-banner');
     if (form) form.style.display = 'block';
     if (banner) banner.classList.add('hidden');
+    updatePilotEstimatePreview();
     const orgInput = document.getElementById('pilot-org-input');
     if (orgInput) orgInput.focus();
   }
@@ -1315,43 +1388,113 @@ function closePilotModal() {
   if (modal) modal.classList.add('hidden');
 }
 
-function handlePilotSubmit(e) {
+function renderPilotBriefOutput(data) {
+  const container = document.getElementById('pilot-brief-output');
+  if (!container) return;
+  container.replaceChildren();
+
+  const summary = document.createElement('div');
+  summary.style.marginBottom = '10px';
+  summary.textContent = `Reference: ${data.referenceId} • Total: $${data.estimate.totalSolworkUsd.toFixed(2)} USDC (5% fee = $${data.estimate.solworkFeeUsd.toFixed(2)}, saves $${data.estimate.estimatedSavingsUsd.toFixed(2)} vs 20% legacy).`;
+  container.appendChild(summary);
+
+  const pre = document.createElement('pre');
+  pre.style.background = 'rgba(0, 0, 0, 0.35)';
+  pre.style.padding = '10px';
+  pre.style.borderRadius = '8px';
+  pre.style.fontSize = '0.75rem';
+  pre.style.whiteSpace = 'pre-wrap';
+  pre.style.marginBottom = '10px';
+  pre.textContent = data.briefText;
+  container.appendChild(pre);
+
+  const btnRow = document.createElement('div');
+  btnRow.style.display = 'flex';
+  btnRow.style.gap = '10px';
+  btnRow.style.flexWrap = 'wrap';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.setAttribute('type', 'button');
+  copyBtn.className = 'btn-deck-git';
+  copyBtn.textContent = 'Copy Pilot Brief';
+  copyBtn.addEventListener('click', () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(data.briefText).catch(() => {});
+    }
+    copyBtn.textContent = 'Copied!';
+  });
+
+  const mailLink = document.createElement('a');
+  mailLink.className = 'btn-confirm-cashout';
+  mailLink.style.textDecoration = 'none';
+  mailLink.style.padding = '10px 14px';
+  mailLink.style.width = 'auto';
+  mailLink.setAttribute('href', data.mailtoBrief);
+  mailLink.textContent = 'Send via Email Client';
+
+  btnRow.appendChild(copyBtn);
+  btnRow.appendChild(mailLink);
+  container.appendChild(btnRow);
+}
+
+async function handlePilotSubmit(e) {
   if (e) e.preventDefault();
-  const org = document.getElementById('pilot-org-input')?.value.trim() || 'AI Research Lab';
-  const contact = document.getElementById('pilot-contact-input')?.value.trim() || '';
-  const batchSize = document.getElementById('pilot-batch-size')?.value || '50';
-  const timeline = document.getElementById('pilot-timeline')?.value || '24h';
+  const companyName = document.getElementById('pilot-org-input')?.value.trim() || 'AI Research Lab';
+  const workEmail = document.getElementById('pilot-contact-input')?.value.trim() || '';
+  const taskCount = parseInt(document.getElementById('pilot-batch-size')?.value || '250', 10) || 250;
   const notes = document.getElementById('pilot-notes-input')?.value.trim() || '';
   const modalityEl = document.querySelector('input[name="pilot-modality"]:checked');
-  const modality = modalityEl ? modalityEl.value : 'code';
+  const modality = modalityEl ? modalityEl.value : 'code_rlhf';
 
-  const pilotInquiry = {
-    org,
-    contact,
-    batchSize,
-    timeline,
-    notes,
-    modality,
-    timestamp: new Date().toISOString()
-  };
+  const submitBtn = document.getElementById('btn-submit-pilot');
+  if (submitBtn) submitBtn.textContent = 'Calculating Quote & Generating Brief...';
 
+  let resultData = null;
   try {
-    const existing = JSON.parse(localStorage.getItem('solwork_pilot_inquiries') || '[]');
-    existing.push(pilotInquiry);
-    localStorage.setItem('solwork_pilot_inquiries', JSON.stringify(existing));
-  } catch(err) {
-    console.warn('Storage failed:', err);
+    const resp = await fetch('/api/pilot_inquiry', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ companyName, workEmail, modality, taskCount, notes })
+    });
+    const json = await resp.json().catch(() => null);
+    if (resp.ok && json && json.ok) {
+      resultData = json;
+    } else if (json && json.error) {
+      triggerHoneypotToast(false, json.error);
+      if (submitBtn) submitBtn.textContent = '🚀 Dispatch Pilot Inquiry to Founder';
+      return;
+    }
+  } catch (_) {
+    // Graceful static fallback below
   }
 
+  if (!resultData) {
+    const unitRateUsd = PILOT_UNIT_RATES[modality] || 2.5;
+    const subtotal = Number((taskCount * unitRateUsd).toFixed(2));
+    const solworkFeeUsd = Number((subtotal * 0.05).toFixed(2));
+    const totalSolworkUsd = Number((subtotal + solworkFeeUsd).toFixed(2));
+    const estimatedSavingsUsd = Number((subtotal * 0.15).toFixed(2));
+    const briefText = `SolWork Pilot Brief (LOCAL-PREVIEW)\nCompany: ${companyName}\nContact: ${workEmail}\nModality: ${modality}\nBatch Size: ${taskCount} tasks\nTotal (inc 5% fee): $${totalSolworkUsd.toFixed(2)} USDC`;
+    resultData = {
+      referenceId: 'LOCAL-PREVIEW',
+      estimate: { totalSolworkUsd, solworkFeeUsd, estimatedSavingsUsd },
+      briefText,
+      mailtoBrief: `mailto:xxii.services@gmail.com?subject=${encodeURIComponent(`SolWork Pilot — ${companyName}`)}&body=${encodeURIComponent(briefText)}`
+    };
+  }
+
+  if (submitBtn) submitBtn.textContent = '🚀 Dispatch Pilot Inquiry to Founder';
   if (typeof triggerConfetti === 'function') triggerConfetti();
   if (typeof playSfx === 'function') playSfx('success');
+
+  renderPilotBriefOutput(resultData);
 
   const form = document.getElementById('pilot-request-form');
   const banner = document.getElementById('pilot-success-banner');
   if (form) form.style.display = 'none';
   if (banner) banner.classList.remove('hidden');
 
-  triggerHoneypotToast(true, `Pilot Logged: ${batchSize} tasks for ${org}!`);
+  triggerHoneypotToast(true, `Pilot Brief ${resultData.referenceId} generated for ${companyName}!`);
 }
 
 // Global Productivity Hotkeys
@@ -1421,9 +1564,8 @@ function getSolanaConnection() {
   return solanaConnection;
 }
 
-const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-  ? 'http://localhost:3000/api'
-  : '/api';
+const API_BASE_URL = '/api';
+const EXPRESS_BACKEND_URL = window.SOLWORK_EXPRESS_URL || '';
 
 // Helper: Deterministic Base58 mock wallet generator for email sign-in fallback
 function generateEmbeddedWalletAddress(seedStr) {
@@ -1536,27 +1678,31 @@ async function handleEmailSignIn() {
   const btn = document.getElementById('btn-email-sign');
   if (btn) btn.innerText = 'Connecting...';
 
-  try {
-    const res = await fetch(`${API_BASE_URL}/auth/email-login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, role })
-    });
+  if (EXPRESS_BACKEND_URL) {
+    try {
+      const res = await fetch(`${EXPRESS_BACKEND_URL}/auth/email-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, role })
+      });
 
-    if (res.ok) {
-      const data = await res.json();
-      applyUserSession(data.user);
-      if (typeof playSfx === 'function') playSfx('connect');
-      closeAuthModal();
-      showHoneypotToast(true, `Logged in as ${email}! Embedded Solana wallet synchronized.`);
-      if (role === 'worker') switchView('workspace');
-      else switchView('client');
-      return;
+      if (res.ok) {
+        const data = await res.json();
+        applyUserSession(data.user);
+        if (typeof playSfx === 'function') playSfx('connect');
+        closeAuthModal();
+        showHoneypotToast(true, `Logged in as ${email}! Embedded Solana wallet synchronized.`);
+        if (role === 'worker') switchView('workspace');
+        else switchView('client');
+        return;
+      }
+    } catch (err) {
+      console.warn("Backend server not responding, using offline synchronized SQL store:", err);
+    } finally {
+      if (btn) btn.innerText = 'Continue ➔';
     }
-  } catch (err) {
-    console.warn("Backend server not responding, using offline synchronized SQL store:", err);
-  } finally {
-    if (btn) btn.innerText = 'Continue ➔';
+  } else if (btn) {
+    btn.innerText = 'Continue ➔';
   }
 
   // Fallback for static Vercel preview or standalone hosting
@@ -1577,20 +1723,24 @@ async function handleWalletSignIn() {
       const resp = await window.solana.connect();
       const pubkey = resp.publicKey.toString();
       
-      // Query backend for user profile or create
-      try {
-        const res = await fetch(`${API_BASE_URL}/auth/wallet-login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ walletAddress: pubkey, role: state.authRole })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          applyUserSession(data.user);
-        } else {
+      // Query Express backend for user profile if configured
+      if (EXPRESS_BACKEND_URL) {
+        try {
+          const res = await fetch(`${EXPRESS_BACKEND_URL}/auth/wallet-login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ walletAddress: pubkey, role: state.authRole })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            applyUserSession(data.user);
+          } else {
+            applyUserSession({ wallet_address: pubkey, role: state.authRole, balance: 0.00, accuracy: 100.0, tasks_completed: 0 });
+          }
+        } catch {
           applyUserSession({ wallet_address: pubkey, role: state.authRole, balance: 0.00, accuracy: 100.0, tasks_completed: 0 });
         }
-      } catch {
+      } else {
         applyUserSession({ wallet_address: pubkey, role: state.authRole, balance: 0.00, accuracy: 100.0, tasks_completed: 0 });
       }
 
@@ -2270,15 +2420,17 @@ async function fetchAndRenderSqlUsers() {
   let users = [];
   let stats = null;
 
-  try {
-    const res = await fetch(`${API_BASE_URL}/auth/users`);
-    if (res.ok) {
-      const data = await res.json();
-      users = data.users || [];
-      stats = data.stats || null;
+  if (EXPRESS_BACKEND_URL) {
+    try {
+      const res = await fetch(`${EXPRESS_BACKEND_URL}/auth/users`);
+      if (res.ok) {
+        const data = await res.json();
+        users = data.users || [];
+        stats = data.stats || null;
+      }
+    } catch (err) {
+      console.warn("Could not query backend SQL server directly, falling back to local registry:", err);
     }
-  } catch (err) {
-    console.warn("Could not query backend SQL server directly, falling back to local registry:", err);
   }
 
   if (users.length === 0) {

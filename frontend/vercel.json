@@ -1,5 +1,13 @@
 {
   "version": 2,
   "name": "solwork-protocol",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "functions": {
+    "api/verify_artifact.py": {
+      "maxDuration": 30
+    },
+    "api/evaluate.js": {
+      "maxDuration": 15
+    }
+  }
 }

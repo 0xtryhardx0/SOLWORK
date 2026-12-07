@@ -27,7 +27,8 @@ In Nigeria, hundreds of thousands of English-fluent, STEM-educated university st
 SolWork abstracts away all crypto friction while maintaining 100% non-custodial decentralized settlement on the Solana Virtual Machine (SVM):
 
 * **"Invisible Web3" Onboarding**: Users sign in with Google in 1 tap via Turnkey MPC embedded keypairs. Zero seed phrase anxiety.
-* **Autonomous Multimodal AI Evaluation Oracle**: When a worker submits a task (African dialect audio transcription, Python/Rust code RLHF, computer vision labeling), our Multimodal LLM-as-a-Judge audits the work in 3 seconds against the client's rubric & negative constraints. It issues an Ed25519 cryptographic attestation hash that unlocks the Anchor PDA escrow on-chain.
+* **Paid 3-Minute Micro-Auditions (Zero Unpaid Interviews / Zero Geo-Blocks)**: Replaces 30-minute unpaid webcam interviews and blanket country geo-blocks with a single paid 3-minute qualification task. Passing (`>= 85%`) unlocks immediate audition payout and bounty pool access.
+* **Zero-Dependency Programmatic Artifact Verifier + Multimodal LLM-as-a-Judge**: Before hitting the LLM oracle, `backend/oracle/artifact_verifier.py` deterministically audits `.py` ASTs & isolated hidden unit tests, `.xlsx` formula XML (rejecting hardcoded static sheets), and `.docx` OOXML Heading styles/Auto-TOC/Track Changes. Tasks support both `AI_ASSISTED_ALLOWED` (frontier-failure coding/office work with AI-slop filtering) and `HUMAN_GROUNDED_ONLY` (native voice/vision/rationales with 2× weighted hidden honeypots), issuing an Ed25519 attestation hash in ~3 seconds that unlocks the Anchor PDA escrow.
 * **Instant Nigerian Fiat Off-Ramping**: Workers can click "Cash Out" and withdraw directly in Nigerian Naira to OPay, Kuda, PalmPay, or GTBank in 20 seconds at fair market rates (₦1,685/USDC) via Kotani Pay & the MultiHopper B2B router.
 * **Ultra-Low Cost & Sub-Second Settlement**: Solana's 400ms slot times allow micro-payouts ($0.10 to $5.00) with sub-penny transaction fees that are impossible on Ethereum or Layer 2s.
 
@@ -36,9 +37,9 @@ SolWork abstracts away all crypto friction while maintaining 100% non-custodial 
 ## 4. Current Prototype Status & Traction
 * ✅ **Anchor Smart Contract**: Deployed on Solana Devnet (`D6Ft7B9d32DbEaGegkMtBwHaUqJsdGiiDvayiyHhSZPy`) with non-custodial PDA milestone vault releases.
 * ✅ **Live Web App**: Production frontend live at [solwork.vercel.app](https://solwork.vercel.app).
-* ✅ **AI Evaluation Oracle**: Serverless endpoint (`/api/evaluate`) with rubric parsing, synthetic AI hallucination detection, and Ed25519 attestation proofs.
+* ✅ **Programmatic Artifact Verifier & AI Evaluation Oracle**: Deterministic Python/OOXML verifier (`backend/oracle/artifact_verifier.py`, **10/10 unit & integration tests passing**) paired with serverless `/api/evaluate` rubric parsing, synthetic AI-slop detection, 2× honeypot fast-track routing, and Ed25519 attestation proofs.
 * ✅ **MultiHopper & Fiat Gateway**: Interactive off-ramp drawer supporting 8 Nigerian commercial and digital banks.
-* ✅ **Target Pilot Pipeline**: Outreach underway to decentralized AI protocols (Sahara AI, Allora Network, Grass, Masa).
+* ✅ **Live Outreach & Pilot Pipeline**: Direct outreach dispatched to **13 African & global AI organizations** (Zindi Africa, Data Science Nigeria, Lelapa AI — support ticket logged, Masakhane Research Collective, Sunbird AI, Karya, Amini, PublicAI, Deep Learning Indaba, CcHUB Lagos, Jacaranda Health, EleutherAI, and Lacuna Fund), alongside Sahara AI and Allora Network.
 
 ---
 
