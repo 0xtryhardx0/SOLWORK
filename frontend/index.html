@@ -14,20 +14,8 @@
 
   <!-- CONFETTI ENGINE (One-shot milestone celebration only) -->
   <canvas id="confetti-canvas" class="bg-confetti-canvas"></canvas>
-  <div class="subtle-ambient-glow"></div>
 
-  <!-- TOP PROTOCOL TICKER -->
-  <div class="top-announcement-bar">
-    <div class="announcement-content">
-      <span class="live-pulse-dot"></span>
-      <span class="announcement-text">
-        <strong>SOLANA DEVNET LIVE</strong> &bull; Deterministic Python/Excel/Word Verifier &bull; 5% Flat Pilot Fee
-      </span>
-      <a href="https://github.com/0xtryhardx0/SOLWORK" target="_blank" class="announcement-link">View Contract &rarr;</a>
-    </div>
-  </div>
-
-  <!-- NAVIGATION HEADER -->
+  <!-- FLOATING PILL NAVBAR -->
   <header class="main-navbar">
     <div class="nav-container">
       <div class="brand-logo" onclick="switchView('landing')">
@@ -39,619 +27,201 @@
         </div>
         <div class="brand-title">
           <span>solwork</span>
-          <span class="brand-badge">BETA</span>
         </div>
       </div>
 
-      <!-- PORTAL VIEW SWITCHER TABS -->
       <nav class="portal-nav-switcher" role="tablist" aria-label="Portal Navigation">
         <button id="nav-tab-landing" class="portal-tab-btn active" onclick="switchView('landing')" role="tab" aria-selected="true">
-          <span class="tab-icon">🌐</span>
           <span>Overview</span>
         </button>
         <button id="nav-tab-workspace" class="portal-tab-btn" onclick="switchView('workspace')" role="tab" aria-selected="false">
-          <span class="tab-icon">⚡</span>
-          <span>Task Workstation</span>
-          <span class="nav-pill-badge">Earn</span>
+          <span>Workstation</span>
         </button>
         <button id="nav-tab-client" class="portal-tab-btn" onclick="switchView('client')" role="tab" aria-selected="false">
-          <span class="tab-icon">🏢</span>
-          <span>Clients Area</span>
-          <span class="nav-pill-badge enterprise">Hire & Escrow</span>
+          <span>Clients</span>
         </button>
       </nav>
 
       <div class="nav-actions">
-        <!-- Spotlight Command Palette (⌘K) -->
-        <button class="nav-cmd-btn" onclick="openCommandPalette()" title="Press ⌘K or Ctrl+K for Spotlight Actions">
-          <span class="cmd-icon">⌘K</span>
-          <span class="cmd-text">Quick Actions</span>
-        </button>
-        
-        <!-- Synthetic Audio Feedback Toggle -->
-        <button id="sfx-toggle-btn" class="nav-sfx-btn" onclick="toggleSfx()" title="Toggle Web Audio Haptic Feedback">
-          <span id="sfx-icon">🔊</span>
-        </button>
-
-        <button class="nav-pilot-btn" onclick="openPilotModal()">
-          <span>⚡ Request Pilot</span>
-        </button>
-        <button class="nav-deck-btn" onclick="openInvestorModal()">
-          <span>📑 Deck</span>
-        </button>
-        <div class="network-indicator">
-          <span class="status-dot online"></span>
-          <span class="network-name">Solana Devnet</span>
-        </div>
+        <button class="nav-pilot-btn" onclick="openPilotModal()">Request Pilot</button>
         <button id="connect-wallet-btn" class="wallet-btn btn-wallet-nav" onclick="openAuthModal()">
-          <span class="wallet-dot"></span>
           <span id="wallet-text">Select Wallet</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ================= VIEW 1: PROTOCOL LANDING PAGE ================= -->
+  <!-- ================= VIEW 1: MINIMAL LANDING PAGE ================= -->
   <div id="view-landing" class="portal-view">
 
-    <!-- INVESTOR-GRADE HERO SECTION -->
-    <section class="hero-section">
-      <div class="hero-container">
-        <div class="hero-pill">
-          <span class="hero-pill-sparkle">✦</span>
-          <span>Deterministic AI Verification &amp; Instant Escrows on Solana</span>
+    <!-- 1. MINIMAL HERO -->
+    <section class="sw-hero">
+      <div class="sw-container sw-hero-inner">
+        <div class="sw-pill">
+          <span class="sw-pill-star">✦</span>
+          <span>Deterministic AI Verification on Solana</span>
         </div>
-        <h1 class="hero-title" id="hero-main-heading">
-          Verified Human Intelligence &amp; <br>
-          <span class="gradient-text">Sub-Second Milestone Escrows</span>
+
+        <h1 class="sw-hero-title" id="hero-main-heading">
+          Verified AI Work &amp; <br>
+          <span class="sw-gradient-accent">Milestone Escrows on Solana</span>
         </h1>
-        <p class="hero-subtitle">
-          Audit Python, Excel, Word, and African dialect datasets automatically in seconds — backed by vetted Nigerian STEM contributors, a flat 5% fee, and non-custodial Solana USDC escrows.
+
+        <p class="sw-hero-subtitle">
+          Connect with vetted African engineers and annotators or verify real deliverables in seconds.
+          Automated Python, Excel, and Word checks with non-custodial USDC escrows and a flat 5% fee.
         </p>
 
-        <div class="hero-cta-group">
-          <button class="btn-hero-client" onclick="document.getElementById('live-artifact-verifier-root')?.scrollIntoView({ behavior: 'smooth', block: 'center' })">
-            <span>Test Live Verifier ↓</span>
+        <div class="sw-hero-actions">
+          <button type="button" class="sw-btn-pink" onclick="document.getElementById('sandbox-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })">
+            Test Live Verifier
           </button>
-          <button class="btn-hero-pilot" onclick="openPilotModal()">
-            <span>Request AI Pilot</span>
-          </button>
-          <button class="btn-hero-primary" onclick="switchView('client')">
-            <span>Clients Area</span>
-          </button>
-          <button class="btn-hero-outline" onclick="switchView('workspace')">
-            <span>Task Workstation</span>
+          <button type="button" class="sw-btn-dark" onclick="openAuthModal()">
+            Connect Wallet
           </button>
         </div>
+      </div>
+    </section>
 
-        <!-- PROTOCOL PERFORMANCE TELEMETRY STRIP -->
-        <div class="protocol-telemetry-strip">
-          <div class="telemetry-item">
-            <span class="telemetry-val text-cyan">&lt; 1s</span>
-            <span class="telemetry-lbl">Verifier Turnaround</span>
-          </div>
-          <div class="telemetry-divider"></div>
-          <div class="telemetry-item">
-            <span class="telemetry-val text-green">5%</span>
-            <span class="telemetry-lbl">Flat Fee (vs 20% Legacy)</span>
-          </div>
-          <div class="telemetry-divider"></div>
-          <div class="telemetry-item">
-            <span class="telemetry-val text-purple">100%</span>
-            <span class="telemetry-lbl">Non-Custodial Anchor PDA</span>
-          </div>
-          <div class="telemetry-divider"></div>
-          <div class="telemetry-item">
-            <span class="telemetry-val text-gold">PY / XLSX / DOCX</span>
-            <span class="telemetry-lbl">Deterministic Checks</span>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE ACETERNITY BENTO SHOWCASE GRID -->
-        <div class="bento-showcase-grid">
-          <!-- Bento Card 1: 3D Holographic Global Escrow Globe (Spans 2 columns on desktop) -->
-          <div class="bento-card bento-globe-card border-beam tilt-card">
-            <div class="bento-header">
-              <div class="bento-tag">LIVE INTERACTIVE NETWORK</div>
-              <h3 class="bento-title">Decentralized Escrow Arc Topology</h3>
-              <p class="bento-desc">Drag to rotate 3D mesh. Hover nodes to inspect live Anchor PDA vaults connecting global AI labs to African developer clusters.</p>
-            </div>
-            <div class="globe-canvas-wrapper">
-              <canvas id="hero-globe-canvas" class="hero-globe-canvas"></canvas>
-              <div id="globe-node-hud" class="globe-hud-overlay">
-                <span class="hud-indicator pulse"></span>
-                <strong id="hud-city-name">Lagos Contributor Hub</strong> &bull;
-                <span id="hud-city-stat" style="color: var(--primary);">1,420 Active Wallets (400ms USDC)</span>
-              </div>
-              <div class="globe-drag-hint">⇄ Drag to rotate 3D globe</div>
-            </div>
-          </div>
-
-          <!-- Bento Card 2: 400ms Sub-Second Oscilloscope (Solana Block Heartbeat) -->
-          <div class="bento-card bento-heartbeat-card border-beam tilt-card">
-            <div class="bento-header">
-              <div class="bento-tag">REAL-TIME CONSENSUS</div>
-              <h3 class="bento-title">Sub-Second Finality Wave</h3>
-              <p class="bento-desc">400ms block cadence settling micro-escrows without banking delays.</p>
-            </div>
-            <div class="oscilloscope-wrapper">
-              <canvas id="block-oscilloscope-canvas" class="oscilloscope-canvas"></canvas>
-              <div class="oscilloscope-metric-row">
-                <div class="osc-stat"><span class="osc-label">Finality Speed</span><strong class="osc-val text-success">388ms</strong></div>
-                <div class="osc-stat"><span class="osc-label">Devnet Slot</span><strong id="osc-slot-val" class="osc-val">#312,849,201</strong></div>
-                <div class="osc-stat"><span class="osc-label">Avg Gas Fee</span><strong class="osc-val" style="color: #c084fc;">$0.00025</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bento Card 3: Interactive Honeypot Defense Simulator -->
-          <div class="bento-card bento-honeypot-card border-beam tilt-card">
-            <div class="bento-header">
-              <div class="bento-tag">QUALITY ORACLE</div>
-              <h3 class="bento-title">Consensus Honeypot Barrier</h3>
-              <p class="bento-desc">Test how on-chain quorum validators catch spam and unlock rewards.</p>
-            </div>
-            <div class="bento-interactive-body">
-              <div class="honeypot-simulator-box">
-                <div class="honeypot-hud-status" id="honeypot-hud-status">
-                  <span class="status-dot online"></span>
-                  <span id="honeypot-status-text">Consensus Quorum Standing By</span>
-                </div>
-                <div class="honeypot-btn-group">
-                  <button class="btn-test-action btn-bad-data" onclick="simulateHoneypotTest(false)">
-                    ⚠️ Test Sybil / Bad Data
-                  </button>
-                  <button class="btn-test-action btn-good-data" onclick="simulateHoneypotTest(true)">
-                    ✨ Test Ground Truth Consensus
-                  </button>
-                </div>
-                <div id="honeypot-result-banner" class="honeypot-result-banner neutral">
-                  Click a test vector above to trigger Anchor 0.29 PDA validation.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Bento Card 4: Non-Custodial USDC Remittance Stream Ticker -->
-          <div class="bento-card bento-stream-card border-beam tilt-card">
-            <div class="bento-header">
-              <div class="bento-tag">CAPITAL VELOCITY</div>
-              <h3 class="bento-title">Live SPL Remittance Stream</h3>
-              <p class="bento-desc">Micro-escrow payouts continually settling across the Superteam ecosystem.</p>
-            </div>
-            <div class="stream-counter-box">
-              <div class="stream-amount-row">
-                <span class="stream-currency">$</span>
-                <span id="stream-live-counter" class="stream-live-counter">142,850.40</span>
-                <span class="stream-unit">USDC</span>
-              </div>
-              <div class="stream-rate-badge">● Streaming ~12.5 USDC / minute</div>
-              <div class="stream-live-nodes">
-                <span class="node-chip">🇳🇬 Lagos +0.65</span>
-                <span class="node-chip">🇰🇪 Nairobi +0.25</span>
-                <span class="node-chip">🇷🇼 Kigali +0.15</span>
-                <span class="node-chip">🇬🇭 Accra +0.40</span>
-              </div>
-            </div>
+    <!-- 2. SCROLLING ECOSYSTEM MARQUEE -->
+    <section class="sw-marquee-section">
+      <div class="sw-container">
+        <div class="sw-section-eyebrow">✦ Powered by &amp; Compatible With</div>
+        <div class="sw-marquee-track-wrap">
+          <div class="sw-marquee-track">
+            <span class="sw-marquee-item">Solana</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Anchor 0.29</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">SPL USDC</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Python AST</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">OOXML Formulas</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Ed25519 Proofs</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Solana</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Anchor 0.29</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">SPL USDC</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Python AST</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">OOXML Formulas</span>
+            <span class="sw-marquee-dot">&bull;</span>
+            <span class="sw-marquee-item">Ed25519 Proofs</span>
           </div>
         </div>
       </div>
     </section>
 
-  <!-- TECHNOLOGY & ECOSYSTEM LOGO RIBBON -->
-  <section class="ecosystem-ribbon">
-    <div class="ribbon-container">
-      <span class="ribbon-title">POWERED BY & COMPATIBLE WITH:</span>
-      <div class="ribbon-badges">
-        <div class="tech-badge"><span class="badge-icon">⚡</span> SOLANA NETWORK</div>
-        <div class="tech-badge"><span class="badge-icon">⚓</span> ANCHOR FRAMEWORK 0.29</div>
-        <div class="tech-badge"><span class="badge-icon">💵</span> SPL USDC (CIRCLE)</div>
-        <div class="tech-badge"><span class="badge-icon">🇳🇬</span> SUPERTEAM NIGERIA</div>
-        <div class="tech-badge"><span class="badge-icon">🦀</span> RUST SBF SMART CONTRACTS</div>
-        <div class="tech-badge"><span class="badge-icon">🤖</span> BITTELL / RLHF DATASETS</div>
+    <!-- 3. LIVE ARTIFACT VERIFIER SANDBOX -->
+    <section class="sw-verifier-section" id="sandbox-section">
+      <div class="sw-container">
+        <div class="sw-section-header">
+          <div class="sw-pill sw-pill-sm">✦ Live Engine</div>
+          <h2 class="sw-section-title">Test Real Verification in 10 Seconds</h2>
+          <p class="sw-section-subtitle">Click a preset or upload a real `.py`, `.xlsx`, or `.docx` file to see deterministic checks run live.</p>
+        </div>
+        <div id="live-artifact-verifier-root"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- MAGIC UI STYLE ANIMATED BEAM FLOW (THE SOLANA ANCHOR PIPELINE) -->
-  <section class="beam-pipeline-section">
-    <div class="beam-pipeline-container">
-      <div class="section-title-center">
-        <div class="sandbox-tag">ARCHITECTURE FLOW</div>
-        <h2>The Trustless Human-to-AI Pipeline</h2>
-        <p>How non-custodial Anchor 0.29 PDA escrows connect frontier research labs with African human intelligence in real time.</p>
-      </div>
-
-      <div class="beam-nodes-wrapper">
-        <!-- Node 1: AI Research Labs -->
-        <div class="beam-node-card node-lab tilt-card" onclick="switchView('client')">
-          <div class="node-icon-glow">🤖</div>
-          <div class="node-title">Frontier AI Labs</div>
-          <div class="node-desc">Sahara AI &bull; Allora &bull; Masakhane</div>
-          <div class="node-status-pill">USDC Deposits & Parameters</div>
+    <!-- 4. CLEAN 6-CARD FEATURE GRID -->
+    <section class="sw-features-section">
+      <div class="sw-container">
+        <div class="sw-section-header">
+          <div class="sw-pill sw-pill-sm">✦ Features</div>
+          <h2 class="sw-section-title">Why choose SolWork?</h2>
+          <p class="sw-section-subtitle">Built on Solana for speed, output accuracy, and transparent payouts.</p>
         </div>
 
-        <!-- Beam Connector 1 -->
-        <div class="beam-flow-line">
-          <div class="beam-track"></div>
-          <div class="beam-particle particle-1"></div>
-          <div class="beam-label">&lt;400ms Sub-Second CPI</div>
-        </div>
-
-        <!-- Node 2: SolWork Anchor Smart Contract -->
-        <div class="beam-node-card node-core tilt-card">
-          <div class="node-core-ring"></div>
-          <div class="node-icon-glow">⚓</div>
-          <div class="node-title">SolWork Anchor PDA</div>
-          <div class="node-desc">Non-Custodial Milestone Vaults</div>
-          <div class="node-status-pill text-success">Consensus Honeypot Quorum</div>
-        </div>
-
-        <!-- Beam Connector 2 -->
-        <div class="beam-flow-line">
-          <div class="beam-track"></div>
-          <div class="beam-particle particle-2"></div>
-          <div class="beam-label">Instant SPL Release</div>
-        </div>
-
-        <!-- Node 3: African Contributor Workforce -->
-        <div class="beam-node-card node-workforce tilt-card" onclick="switchView('workspace')">
-          <div class="node-icon-glow">🌍</div>
-          <div class="node-title">African STEM Talent</div>
-          <div class="node-desc">Lagos &bull; Nairobi &bull; Kigali &bull; Accra</div>
-          <div class="node-status-pill">Phantom / Solflare Wallets</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERACTIVE PROTOCOL SANDBOX (LIVE SIMULATOR FOR INVESTORS & LABS) -->
-  <section class="sandbox-section" id="sandbox-section">
-    <div class="sandbox-container">
-      <div class="sandbox-header-box">
-        <div class="sandbox-tag">LIVE INTERACTIVE PROTOCOL VERIFICATION</div>
-        <h2 class="sandbox-title">Test Ground-Truth Artifact & AI Verification in Real Time</h2>
-        <p class="sandbox-desc">Run our real zero-dependency Python AST, Excel OOXML Formula, and Word Document verifier live right here — plus preview our Devnet Anchor escrow release flow.</p>
-      </div>
-
-      <div id="live-artifact-verifier-root" style="margin-bottom: 24px;"></div>
-
-      <div class="sandbox-simulator-card">
-        <div class="sandbox-tab-bar">
-          <button id="tab-sb-rlhf" class="sandbox-tab active" onclick="setSandboxModality('rlhf')">
-            💻 Python Code RLHF
-          </button>
-          <button id="tab-sb-audio" class="sandbox-tab" onclick="setSandboxModality('audio')">
-            🎙️ African Audio Transcription
-          </button>
-          <button id="tab-sb-vision" class="sandbox-tab" onclick="setSandboxModality('vision')">
-            🚗 Computer Vision BBox
-          </button>
-        </div>
-
-        <div class="sandbox-display-panel">
-          
-          <!-- Code Preview Mode -->
-          <div id="sandbox-code-preview" class="sandbox-modality-content">
-            <div class="preview-prompt"><strong>Task:</strong> Evaluate concurrent Python web crawler function for thread-safety and race conditions.</div>
-            <div class="code-compare-row">
-              <div class="code-block code-selected">
-                <span class="code-label">Candidate Output A (AsyncIO Gather)</span>
-                <code>async def scrape(urls):<br>&nbsp;&nbsp;async with aiohttp.ClientSession() as s:<br>&nbsp;&nbsp;&nbsp;&nbsp;return await asyncio.gather(*(s.get(u) for u in urls))</code>
-              </div>
-            </div>
+        <div class="sw-features-grid">
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">🧪</div>
+            <h3>Programmatic Verification</h3>
+            <p>Deterministic Python AST and hidden unit tests, Excel formula XML checks, and Word style audits run before payout.</p>
           </div>
-
-          <!-- Audio Preview Mode -->
-          <div id="sandbox-audio-preview" class="sandbox-modality-content" style="display: none;">
-            <div class="preview-prompt"><strong>Task:</strong> Verify Nigerian Pidgin / Accent audio phrase: <em>"Solana speed dey settle transaction in milliseconds."</em></div>
-            <div class="audio-mock-player">
-              <div class="audio-waveform-bars">
-                <span style="height: 12px;"></span><span style="height: 24px;"></span><span style="height: 38px;"></span><span style="height: 18px;"></span><span style="height: 32px;"></span><span style="height: 28px;"></span><span style="height: 42px;"></span><span style="height: 16px;"></span>
-              </div>
-              <span class="audio-time">0:04 / 0:04 &bull; 44.1kHz WAV</span>
-            </div>
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">🔒</div>
+            <h3>Trustless Anchor Escrow</h3>
+            <p>Client budgets lock upfront in Solana PDAs and release automatically upon verified deliverable approval.</p>
           </div>
-
-          <!-- Vision Preview Mode -->
-          <div id="sandbox-vision-preview" class="sandbox-modality-content" style="display: none;">
-            <div class="preview-prompt"><strong>Task:</strong> Verify 2D bounding box on vehicle obstacle detection for WayDrive Robotics.</div>
-            <div class="vision-mock-canvas">
-              <div class="vision-box-overlay">Vehicle: Confidence 98.6% [x:120, y:85, w:180, h:110]</div>
-            </div>
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">💸</div>
+            <h3>Flat 5% Protocol Fee</h3>
+            <p>Replace 20%–25% legacy platform markups and wire spreads with transparent, flat 5% settlement economics.</p>
           </div>
-
-          <!-- Verification Action Bar -->
-          <div class="sandbox-action-footer">
-            <div class="sandbox-meta-info">
-              <div id="sandbox-status-pill" class="status-pill ready">● Ready for Verification</div>
-              <div id="sandbox-tx-hash" class="tx-status-text">Anchor PDA Escrow: Seed ["campaign", creator, id]</div>
-            </div>
-            <div class="sandbox-btn-group">
-              <span id="sandbox-reward-amount" class="sandbox-reward-tag">+0.50 USDC Reward</span>
-              <button class="btn-run-sandbox" onclick="runSandboxVerification()">
-                ⚡ Verify Task & Trigger Escrow Release
-              </button>
-            </div>
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">🔏</div>
+            <h3>Ed25519 Oracle Proofs</h3>
+            <p>Every evaluated submission produces a SHA-256 artifact fingerprint and cryptographic Ed25519 signature proof.</p>
           </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEB2 VS SOLWORK COMPARISON MATRIX -->
-  <section class="comparison-section">
-    <div class="comparison-container">
-      <div class="section-title-center">
-        <div class="sandbox-tag">THE EFFICIENCY GAP</div>
-        <h2>Why Frontier AI Labs Are Moving to Solana Escrows</h2>
-        <p>Comparing SolWork against legacy Web2 gig and crowdsourcing providers.</p>
-      </div>
-
-      <div class="comparison-table-wrapper">
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th>Feature & Metric</th>
-              <th class="col-highlight">SolWork Protocol (Solana)</th>
-              <th>Scale AI / Remotasks</th>
-              <th>Upwork / Traditional B2B</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Payout Latency</strong></td>
-              <td class="col-highlight"><span class="check">✓</span> <strong>&lt; 400ms Sub-Second</strong></td>
-              <td><span class="cross">✕</span> 5 to 14 Days</td>
-              <td><span class="cross">✕</span> 7 to 21 Days</td>
-            </tr>
-            <tr>
-              <td><strong>Platform Take-Rate / Fees</strong></td>
-              <td class="col-highlight"><span class="check">✓</span> <strong>1.5% to 5%</strong> (0% with $WORK)</td>
-              <td><span class="cross">✕</span> 25% to 40%</td>
-              <td><span class="cross">✕</span> 10% to 20%</td>
-            </tr>
-            <tr>
-              <td><strong>African & Emerging Access</strong></td>
-              <td class="col-highlight"><span class="check">✓</span> <strong>Permissionless (Any Wallet)</strong></td>
-              <td><span class="cross">✕</span> Arbitrary PayPal / IP Bans</td>
-              <td><span class="cross">✕</span> Bank Wire Freezes</td>
-            </tr>
-            <tr>
-              <td><strong>Escrow Security</strong></td>
-              <td class="col-highlight"><span class="check">✓</span> <strong>Anchor PDA (Non-Custodial)</strong></td>
-              <td><span class="cross">✕</span> Centralized Company Vault</td>
-              <td><span class="cross">✕</span> Centralized Escrow</td>
-            </tr>
-            <tr>
-              <td><strong>Quality Benchmark</strong></td>
-              <td class="col-highlight"><span class="check">✓</span> <strong>Consensus + Slashing Staking</strong></td>
-              <td>Manual Post-Audit</td>
-              <td>Dispute Resolution Claims</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ENTERPRISE AI LAB ESCROW & SAVINGS CALCULATOR -->
-  <section class="calculator-section" id="calculator-section">
-    <div class="calculator-container">
-      <div class="section-title-center">
-        <div class="sandbox-tag">LAB ROI CALCULATOR</div>
-        <h2>Estimate Escrow & Savings vs Web2 Vendors</h2>
-        <p>Calculate exact dataset economics when deploying via SolWork’s Anchor PDA escrows.</p>
-      </div>
-
-      <div class="calc-box-grid">
-        <div class="calc-controls-card">
-          <div class="calc-control-group">
-            <label class="calc-slider-label">
-              <span>Task Modality:</span>
-              <span id="calc-modality-display" class="calc-badge">Python / STEM Code RLHF</span>
-            </label>
-            <div class="calc-modality-selector">
-              <button id="calc-btn-code" class="modality-btn active" onclick="setCalcModality('code')">💻 Code RLHF</button>
-              <button id="calc-btn-audio" class="modality-btn" onclick="setCalcModality('audio')">🎙️ African Audio</button>
-              <button id="calc-btn-vision" class="modality-btn" onclick="setCalcModality('vision')">🚗 Vision BBox</button>
-            </div>
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">⚡</div>
+            <h3>Paid 3-Min Auditions</h3>
+            <p>Skip unpaid 30-minute webcam screens and blanket geo-blocks. Contributors prove skill on real paid tasks.</p>
           </div>
-
-          <div class="calc-control-group">
-            <label class="calc-slider-label">
-              <span>Dataset Volume (Micro-Tasks):</span>
-              <span id="calc-task-count-display" class="highlight-val">10,000 Tasks</span>
-            </label>
-            <input type="range" id="calc-task-slider" class="styled-range" min="1000" max="100000" step="1000" value="10000" oninput="updateLabRoiMath()">
-            <div class="slider-ticks">
-              <span>1k</span>
-              <span>25k</span>
-              <span>50k</span>
-              <span>100k</span>
-            </div>
-          </div>
-
-          <div class="calc-control-group">
-            <label class="calc-slider-label">
-              <span>Worker Payout per Task:</span>
-              <span id="calc-rate-display" class="highlight-val">$0.50 USDC</span>
-            </label>
-            <input type="range" id="calc-rate-slider" class="styled-range" min="0.05" max="2.00" step="0.05" value="0.50" oninput="updateLabRoiMath()">
-            <div class="slider-ticks">
-              <span>$0.05</span>
-              <span>$0.50</span>
-              <span>$1.00</span>
-              <span>$2.00</span>
-            </div>
+          <div class="sw-feature-card">
+            <div class="sw-feature-icon">🌍</div>
+            <h3>Fast USDC &amp; Pilot Settlement</h3>
+            <p>Instant SPL USDC settlement on Solana Devnet, plus managed batch fulfillment for 100–1,000 task pilots today.</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="calc-result-card">
-          <div class="result-header">Protocol Economics Breakdown</div>
-          
-          <div class="comparison-cards-row">
-            <div class="vendor-box web2-vendor">
-              <div class="vendor-name">Scale AI / Traditional</div>
-              <div class="vendor-price" id="calc-web2-price">$7,000</div>
-              <div class="vendor-sub">Includes 40% platform take-rate & FX holds</div>
-              <div class="vendor-delay">⏱️ 14-day worker payout delay</div>
-            </div>
+    <!-- 5. FAQ ACCORDION -->
+    <section class="sw-faq-section">
+      <div class="sw-container sw-faq-wrap">
+        <div class="sw-section-header">
+          <div class="sw-pill sw-pill-sm">✦ FAQ</div>
+          <h2 class="sw-section-title">Frequently Asked Questions</h2>
+          <p class="sw-section-subtitle">Everything you need to know about running a pilot or working on SolWork.</p>
+        </div>
 
-            <div class="vendor-box solwork-vendor">
-              <div class="vendor-tag">SOLWORK ESCROW</div>
-              <div class="vendor-name">SolWork Protocol</div>
-              <div class="vendor-price" id="calc-solwork-price">$5,125</div>
-              <div class="vendor-sub">100% to workers + 2.5% protocol PDA fee</div>
-              <div class="vendor-speed">⚡ &lt; 400ms sub-second settlement</div>
-            </div>
+        <div class="sw-faq-list">
+          <details class="sw-faq-item">
+            <summary>How does the escrow system work?</summary>
+            <p>Clients lock campaign funds upfront in a Solana Anchor PDA escrow vault (`D6Ft7B9d32DbEaGegkMtBwHaUqJsdGiiDvayiyHhSZPy` on Devnet). As deliverables pass verification, payouts release per verified task with zero middleman holds.</p>
+          </details>
+          <details class="sw-faq-item">
+            <summary>How do you stop workers from pasting lazy ChatGPT answers?</summary>
+            <p>Our programmatic verifier audits `.py` ASTs and hidden unit tests, inspects `.xlsx` XML to reject hardcoded numbers instead of real formulas, validates `.docx` styles, and blocks generic LLM boilerplate before payment unlocks.</p>
+          </details>
+          <details class="sw-faq-item">
+            <summary>What are the fees?</summary>
+            <p>SolWork charges a flat 5% protocol fee compared to 20%–25% on traditional crowdsourcing and freelance platforms. Contributors keep what they earn.</p>
+          </details>
+          <details class="sw-faq-item">
+            <summary>How fast can an AI or data team start a pilot?</summary>
+            <p>Click Request Pilot, select your modality and batch size (50–1,000 tasks), and receive an instant transparent quote and Pilot Brief. Most 100–250 task batches kick off within 24–72 hours.</p>
+          </details>
+          <details class="sw-faq-item">
+            <summary>Which task types are supported?</summary>
+            <p>Python/code evaluation with hidden tests, Excel financial/data modeling, styled Word reporting, African speech/dialect datasets, and adversarial red-teaming.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MINIMAL BOTTOM CTA -->
+    <section class="sw-cta-section">
+      <div class="sw-container">
+        <div class="sw-cta-card">
+          <h2>Ready to start working on Solana?</h2>
+          <p>Run a verified 100–250 task AI pilot or jump into the contributor workstation — no middlemen, no hidden fees.</p>
+          <div class="sw-hero-actions">
+            <button type="button" class="sw-btn-pink" onclick="openPilotModal()">Request AI Pilot</button>
+            <button type="button" class="sw-btn-dark" onclick="switchView('workspace')">Browse Workstation</button>
           </div>
-
-          <div class="savings-banner">
-            <span>🎉 Projected Lab Savings:</span>
-            <strong id="calc-savings-percent">26.8% ($1,875 Saved)</strong>
-          </div>
-
-          <button class="btn-deploy-calculated" onclick="deployCalculatedCampaign()">
-            ⚡ Pre-fill & Launch Escrow Campaign with these Specs &rarr;
-          </button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROTOCOL ROADMAP & $WORK TOKENOMICS -->
-  <section class="roadmap-section" id="roadmap-section">
-    <div class="roadmap-container">
-      <div class="section-title-center">
-        <div class="sandbox-tag">ECOSYSTEM MILESTONES</div>
-        <h2>SolWork Roadmap & Token Utility</h2>
-        <p>Structured progression from Devnet verification to decentralized governance and fee redistribution.</p>
-      </div>
-
-      <div class="roadmap-grid">
-        <div class="roadmap-card active">
-          <div class="phase-badge phase-live">PHASE 1: LIVE NOW</div>
-          <h3>Solana Devnet Architecture</h3>
-          <ul class="roadmap-checklist">
-            <li>✓ Anchor 0.29 PDA Escrow Smart Contract</li>
-            <li>✓ Mobile & Desktop Worker Workspace</li>
-            <li>✓ Employer Campaign Creator & Escrow Deposit</li>
-            <li>✓ Honeypot Consensus Accuracy Verification</li>
-          </ul>
-        </div>
-        <div class="roadmap-card">
-          <div class="phase-badge">PHASE 2: Q4 2026</div>
-          <h3>Genesis Points & Ecosystem Bounties</h3>
-          <ul class="roadmap-checklist">
-            <li>&bull; Superteam Nigeria Community Annotation Pool</li>
-            <li>&bull; Contributor Genesis Points Tournament</li>
-            <li>&bull; First 50,000 Micro-Tasks Verified on Devnet</li>
-            <li>&bull; Partner Pilot with African NLP Labs (Lelapa/Masakhane)</li>
-          </ul>
-        </div>
-        <div class="roadmap-card">
-          <div class="phase-badge">PHASE 3: Q1 2027</div>
-          <h3>Mainnet TGE & Staking Yield ($WORK)</h3>
-          <ul class="roadmap-checklist">
-            <li>&bull; $WORK SPL Token Generation Event (TGE)</li>
-            <li>&bull; Airdrop Conversion for Genesis Point Earners</li>
-            <li>&bull; Worker Staking to Unlock Gold/Expert Tasks</li>
-            <li>&bull; 50% Employer Fee Discounts when Paying in $WORK</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  <!-- ================= FEATURED LIVE ESCROW JOBS & BOUNTIES (SYNCED WITH CLIENT AREA) ================= -->
-  <section class="landing-jobs-section" id="landing-jobs-section">
-    <div class="landing-jobs-container">
-      <div class="section-header-row">
-        <div>
-          <div class="landing-jobs-tag">
-            <span class="live-pulse-dot"></span>
-            <span>LIVE ANCHOR DEVNET ESCROWS</span>
-          </div>
-          <h2 class="landing-jobs-title">Featured Client Jobs & Milestone Bounties</h2>
-          <p class="landing-jobs-subtitle">Real-time developer & annotator opportunities. Funds deposited into non-custodial Anchor PDAs.</p>
-        </div>
-        <div class="landing-jobs-header-actions">
-          <button class="btn-primary-purple" onclick="switchView('client'); switchClientTab('create');">
-            <span>+ Post a Job</span>
-          </button>
-          <button class="btn-outline-pill" onclick="switchView('client')">
-            <span>Client Dashboard &rarr;</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- FILTER & ESCROW METRICS TOOLBAR -->
-      <div class="landing-jobs-toolbar">
-        <div class="landing-filter-group">
-          <button id="job-filter-all" class="landing-filter-btn active" onclick="filterLandingJobs('all')">All Jobs (<span id="landing-jobs-count">3</span>)</button>
-          <button id="job-filter-smart" class="landing-filter-btn" onclick="filterLandingJobs('Smart Contracts & Anchor')">Smart Contracts</button>
-          <button id="job-filter-defi" class="landing-filter-btn" onclick="filterLandingJobs('Frontend DeFi & Web3')">Frontend DeFi</button>
-          <button id="job-filter-ai" class="landing-filter-btn" onclick="filterLandingJobs('AI Dataset & RLHF')">AI Datasets</button>
-        </div>
-        <div class="landing-jobs-metric-chip">
-          <span class="metric-chip-label">Active Escrow Locked:</span>
-          <span id="landing-total-escrow-val" class="metric-chip-val">$9,700 USDC</span>
-        </div>
-      </div>
-
-      <!-- JOBS GRID (DYNAMICALLY RENDERED FROM mockClientJobs) -->
-      <div id="landing-jobs-grid" class="landing-jobs-grid">
-        <!-- Injected dynamically via renderLandingPageJobs() -->
-      </div>
-    </div>
-  </section>
-
-  <!-- DUAL-PORTAL ACCESS GATEWAY SECTION -->
-  <section class="gateway-section">
-    <div class="gateway-container">
-      <div class="section-title-center">
-        <div class="sandbox-tag">PORTAL SELECTION</div>
-        <h2>Choose Your Operating Environment</h2>
-        <p>Built for two distinct ecosystem participants: African AI annotators and global frontier labs.</p>
-      </div>
-
-      <div class="gateway-cards-grid">
-        <!-- Worker Gateway Card -->
-        <div class="gateway-card gateway-worker" onclick="switchView('workspace')">
-          <div class="gateway-badge">FOR WORKERS & ANNOTATORS</div>
-          <div class="gateway-icon">🛠️</div>
-          <h3>Task Workstation</h3>
-          <p>Complete benchmark AI tasks in Python RLHF, multilingual speech, and computer vision. Pass honeypots and withdraw instant SPL USDC to your Phantom wallet with sub-second settlement.</p>
-          <ul class="gateway-perks">
-            <li>✓ 400ms Sub-Second Solana Payouts</li>
-            <li>✓ 100% Non-Custodial PDA Escrows</li>
-            <li>✓ Tier-based Progression (Bronze to Gold)</li>
-          </ul>
-          <button class="btn-gateway-action btn-gateway-worker">
-            Launch Task Workstation &rarr;
-          </button>
-        </div>
-
-        <!-- Client Gateway Card -->
-        <div class="gateway-card gateway-client" onclick="switchView('client')">
-          <div class="gateway-badge enterprise">FOR AI LABS & ENTERPRISE</div>
-          <div class="gateway-icon">🏢</div>
-          <h3>Clients Area</h3>
-          <p>Fund non-custodial Anchor escrow vaults, set custom honeypot & consensus quality parameters, track verification progress in real time, and extract cryptographically verified ground-truth data.</p>
-          <ul class="gateway-perks">
-            <li>✓ Custom Quality Parameters (Honeypot % & Consensus)</li>
-            <li>✓ 25%–70% Cost Reductions vs Scale AI</li>
-            <li>✓ Clean Verified Dataset Dispatch (JSONL/Parquet)</li>
-          </ul>
-          <button class="btn-gateway-action btn-gateway-client">
-            Enter Clients Area &rarr;
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</div> <!-- END VIEW 1: LANDING PAGE -->
+  </div> <!-- END VIEW 1: LANDING PAGE -->
 
 
 <!-- ================= VIEW 2: WORKER TASK WORKSTATION ================= -->
@@ -1693,14 +1263,14 @@
     </div>
   </div>
 
-  <!-- FLOATING ON-CHAIN TERMINAL DRAWER & BADGE -->
-  <div id="terminal-trigger-btn" class="terminal-floating-badge" onclick="toggleTerminalDrawer()">
+  <!-- FLOATING ON-CHAIN TERMINAL DRAWER & BADGE (Hidden by default to keep UI clean) -->
+  <div id="terminal-trigger-btn" class="terminal-floating-badge" style="display: none;" onclick="toggleTerminalDrawer()">
     <span class="terminal-dot pulse"></span>
     <span class="terminal-btn-text">⚡ Devnet Slot #312,849,201 &bull; Anchor 0.29 Logs</span>
     <span class="terminal-chevron">▲</span>
   </div>
 
-  <div id="terminal-drawer" class="terminal-drawer hidden">
+  <div id="terminal-drawer" class="terminal-drawer hidden" style="display: none;">
     <div class="terminal-drawer-header">
       <div class="terminal-header-title">
         <span class="term-icon">📟</span>
@@ -1716,18 +1286,44 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- MINIMAL 4-COLUMN FOOTER -->
   <footer class="main-footer">
-    <div class="footer-container">
-      <div class="footer-left">
-        <div class="footer-brand">SolWork Protocol &bull; 2026</div>
-        <p class="footer-copy">Built on Solana Anchor &bull; Non-custodial PDA milestone microtasking for African engineers.</p>
+    <div class="sw-footer-grid">
+      <div class="sw-footer-brand-col">
+        <div class="brand-logo" onclick="switchView('landing')">
+          <div class="brand-symbol" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              <rect width="20" height="14" x="2" y="6" rx="2"></rect>
+            </svg>
+          </div>
+          <div class="brand-title"><span>solwork</span></div>
+        </div>
+        <p class="footer-copy">Deterministic AI verification and non-custodial milestone escrows built on Solana.</p>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/0xtryhardx0/SOLWORK" target="_blank">GitHub</a>
-        <a href="https://solana.com" target="_blank">Solana Foundation</a>
-        <a href="mailto:xxii.services@gmail.com">Contact BD</a>
+
+      <div class="sw-footer-col">
+        <h4>Platform</h4>
+        <a href="#overview" onclick="event.preventDefault(); switchView('landing');">Overview</a>
+        <a href="#workstation" onclick="event.preventDefault(); switchView('workspace');">Task Workstation</a>
+        <a href="#clients" onclick="event.preventDefault(); switchView('client');">Clients Area</a>
       </div>
+
+      <div class="sw-footer-col">
+        <h4>Resources</h4>
+        <a href="https://github.com/0xtryhardx0/SOLWORK" target="_blank">GitHub Contract</a>
+        <a href="#pilot" onclick="event.preventDefault(); openPilotModal();">Request AI Pilot</a>
+        <a href="#brief" onclick="event.preventDefault(); openInvestorModal();">Executive Brief</a>
+      </div>
+
+      <div class="sw-footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:xxii.services@gmail.com">xxii.services@gmail.com</a>
+        <a href="https://solana.com" target="_blank">Solana Network</a>
+      </div>
+    </div>
+    <div class="sw-footer-bottom">
+      <span>&copy; 2026 SolWork. Built on Solana.</span>
     </div>
   </footer>
 

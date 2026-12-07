@@ -1212,34 +1212,41 @@ let currentSandboxModality = 'rlhf';
 
 function setSandboxModality(modality) {
   currentSandboxModality = modality;
-  
+  const rlhf = document.getElementById('tab-sb-rlhf');
+  if (!rlhf) return;
+
   // Tab buttons
-  document.getElementById('tab-sb-rlhf').classList.toggle('active', modality === 'rlhf');
-  document.getElementById('tab-sb-audio').classList.toggle('active', modality === 'audio');
-  document.getElementById('tab-sb-vision').classList.toggle('active', modality === 'vision');
-  
+  rlhf.classList.toggle('active', modality === 'rlhf');
+  document.getElementById('tab-sb-audio')?.classList.toggle('active', modality === 'audio');
+  document.getElementById('tab-sb-vision')?.classList.toggle('active', modality === 'vision');
+
   // Content panels
-  document.getElementById('sandbox-code-preview').style.display = modality === 'rlhf' ? 'block' : 'none';
-  document.getElementById('sandbox-audio-preview').style.display = modality === 'audio' ? 'block' : 'none';
-  document.getElementById('sandbox-vision-preview').style.display = modality === 'vision' ? 'block' : 'none';
-  
+  const codePrev = document.getElementById('sandbox-code-preview');
+  const audioPrev = document.getElementById('sandbox-audio-preview');
+  const visionPrev = document.getElementById('sandbox-vision-preview');
+  if (codePrev) codePrev.style.display = modality === 'rlhf' ? 'block' : 'none';
+  if (audioPrev) audioPrev.style.display = modality === 'audio' ? 'block' : 'none';
+  if (visionPrev) visionPrev.style.display = modality === 'vision' ? 'block' : 'none';
+
   // Reward & PDA tags
   const rewardTag = document.getElementById('sandbox-reward-amount');
   const statusPill = document.getElementById('sandbox-status-pill');
   const txHash = document.getElementById('sandbox-tx-hash');
-  
-  statusPill.className = 'status-pill ready';
-  statusPill.innerHTML = '● Ready for Verification';
-  
+
+  if (statusPill) {
+    statusPill.className = 'status-pill ready';
+    statusPill.textContent = '● Ready for Verification';
+  }
+
   if (modality === 'rlhf') {
-    rewardTag.innerText = '+0.65 USDC Reward';
-    txHash.innerText = 'Anchor PDA Escrow: Seed ["campaign", DeepLogic, 0x9f]';
+    if (rewardTag) rewardTag.textContent = '+0.65 USDC Reward';
+    if (txHash) txHash.textContent = 'Anchor PDA Escrow: Seed ["campaign", DeepLogic, 0x9f]';
   } else if (modality === 'audio') {
-    rewardTag.innerText = '+0.25 USDC Reward';
-    txHash.innerText = 'Anchor PDA Escrow: Seed ["campaign", AetherVoice, 0x14]';
+    if (rewardTag) rewardTag.textContent = '+0.25 USDC Reward';
+    if (txHash) txHash.textContent = 'Anchor PDA Escrow: Seed ["campaign", AetherVoice, 0x14]';
   } else {
-    rewardTag.innerText = '+0.15 USDC Reward';
-    txHash.innerText = 'Anchor PDA Escrow: Seed ["campaign", WayDrive, 0x4a]';
+    if (rewardTag) rewardTag.textContent = '+0.15 USDC Reward';
+    if (txHash) txHash.textContent = 'Anchor PDA Escrow: Seed ["campaign", WayDrive, 0x4a]';
   }
 }
 
@@ -1296,8 +1303,11 @@ function setCalcModality(modality) {
 }
 
 function updateLabRoiMath() {
-  const taskCount = parseInt(document.getElementById('calc-task-slider').value) || 10000;
-  const rate = parseFloat(document.getElementById('calc-rate-slider').value) || 0.50;
+  const sliderEl = document.getElementById('calc-task-slider');
+  const rateSliderEl = document.getElementById('calc-rate-slider');
+  if (!sliderEl || !rateSliderEl) return;
+  const taskCount = parseInt(sliderEl.value, 10) || 10000;
+  const rate = parseFloat(rateSliderEl.value) || 0.50;
   
   document.getElementById('calc-task-count-display').innerText = `${taskCount.toLocaleString()} Tasks`;
   document.getElementById('calc-rate-display').innerText = `$${rate.toFixed(2)} USDC`;
