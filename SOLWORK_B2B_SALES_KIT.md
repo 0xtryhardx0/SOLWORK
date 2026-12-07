@@ -1,5 +1,5 @@
 # SolWork B2B Sales Kit & First-Revenue Playbook
-**Product:** SolWork (`https://solwork.vercel.app`)  
+**Product:** SolWork (`https://solwork-eight.vercel.app`)  
 **Rule #1:** Never pitch *Anchor PDAs*, *SVM*, or *Token-2022* to an AI client. Sell **clean data, zero ChatGPT slop, 72-hour delivery, and a 5% fee** — and let them test the live verifier in 10 seconds.  
 **Rule #2:** Keep SolWork 100% separate from SolPlay when talking to AI labs, African ML collectives, and enterprise data buyers.
 
@@ -22,7 +22,7 @@ When you outsource Python/code evaluation, Excel/Word workflows, or African-lang
 3. **5% Flat Fee & 72-Hour Lagos STEM Talent Pool:** Direct access to vetted Nigerian developers and university STEM talent without 20% Upwork/Scale markups.
 
 ### Test It Yourself in 10 Seconds
-Open `https://solwork.vercel.app` and click the **Live Programmatic Artifact Verifier** presets (`Valid Python`, `Cheated Excel`, `Valid Styled Word`) or upload your own `.py` / `.xlsx` / `.docx` sample (up to 2 MB).
+Open `https://solwork-eight.vercel.app` and click the **Live Programmatic Artifact Verifier** presets (`Valid Python`, `Cheated Excel`, `Valid Styled Word`) or upload your own `.py` / `.xlsx` / `.docx` sample (up to 2 MB).
 
 ---
 
@@ -38,13 +38,13 @@ Quick question — how many hours is your team spending each week manually rejec
 
 We built an automated artifact verifier in Lagos that checks real .py ASTs & hidden unit tests, .xlsx formula XML, and .docx styles deterministically before payout — paired with a vetted pool of Nigerian STEM grads and dialect contributors at a flat 5% fee (vs. 15–25% on legacy platforms).
 
-You don't have to take my word for it: open https://solwork.vercel.app and click "Cheated Excel (Hardcoded)" or upload a sample .py/.xlsx/.docx file to watch it reject bad submissions live.
+You don't have to take my word for it: open https://solwork-eight.vercel.app and click "Cheated Excel (Hardcoded)" or upload a sample .py/.xlsx/.docx file to watch it reject bad submissions live.
 
 If useful, let's run a small scoped 100–250 task pilot over 72 hours (zero long-term lock-in). Open to a 10-minute look this week?
 
 — Erioluwa Ayodeji
 Founder, SolWork (Lagos)
-https://solwork.vercel.app | https://github.com/0xtryhardx0/SOLWORK
+https://solwork-eight.vercel.app | https://github.com/0xtryhardx0/SOLWORK
 ```
 
 ### Template B — Global AI Startups & Crypto-AI Teams (Sahara, Allora, Open-Source Eval Teams)
@@ -58,7 +58,7 @@ Instead of paying Scale/Outlier 20–25% and manually reviewing deliverables, we
 2. Our programmatic verifier runs AST checks, hidden unit tests, XML formula verification, and AI-slop gating — generating an Ed25519 attestation before USDC escrow release.
 3. Flat 5% fee.
 
-Try uploading a .py or .xlsx test file live at https://solwork.vercel.app (scroll to Live Programmatic Artifact Verifier) or click the 1-click presets.
+Try uploading a .py or .xlsx test file live at https://solwork-eight.vercel.app (scroll to Live Programmatic Artifact Verifier) or click the 1-click presets.
 
 Can we scope a 250-task benchmark batch for [Company] this week?
 
@@ -70,7 +70,7 @@ Erioluwa Ayodeji
 ```text
 Hey @SuperteamNG leads 👋
 
-Update on SolWork (https://solwork.vercel.app) — our deterministic AI artifact verifier & Solana Anchor escrow prototype built in Lagos:
+Update on SolWork (https://solwork-eight.vercel.app) — our deterministic AI artifact verifier & Solana Anchor escrow prototype built in Lagos:
 
 What is LIVE right now for anyone to test:
 ✅ Deployed Solana Devnet Anchor escrow (`D6Ft7B9d32DbEaGegkMtBwHaUqJsdGiiDvayiyHhSZPy`)
@@ -89,7 +89,7 @@ Would love a 3-minute lightning demo slot on the next community call!
 ---
 
 ## 3. Exact 60-Second Live Demo Script
-1. **0:00–0:15 (Hook):** Open `https://solwork.vercel.app` and scroll straight to **Live Programmatic Artifact Verifier**. Say: *"Most data vendors rely on trust or slow manual review. Watch what happens when a worker submits lazy work."*
+1. **0:00–0:15 (Hook):** Open `https://solwork-eight.vercel.app` and scroll straight to **Live Programmatic Artifact Verifier**. Say: *"Most data vendors rely on trust or slow manual review. Watch what happens when a worker submits lazy work."*
 2. **0:15–0:30 (Show Rejection):** Click **`Cheated Excel (Hardcoded)`** → points out `REJECTED`, `0 formula cell(s) found`, composite capped at `40%`. Then click **`Unsafe Python (eval/os)`** → points out AST negative constraint violation.
 3. **0:30–0:45 (Show Approval):** Click **`Valid Python (3/3 Tests)`** → points out `APPROVED`, 3/3 hidden unit tests passing, SHA-256 artifact hash, and attestation hash.
 4. **0:45–1:00 (Close on Pilot):** Click **`Request AI Pilot`** → choose `250 Tasks`, show the transparent `5% SolWork fee` vs `20% legacy savings`, and offer a 72-hour pilot.

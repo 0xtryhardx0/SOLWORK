@@ -37,7 +37,7 @@ if API_DIR not in sys.path:
 import _artifact_verifier as av  # noqa: E402
 
 ALLOWED_ORIGINS = frozenset({
-    "https://solwork.vercel.app",
+    "https://solwork-eight.vercel.app",
     "http://localhost:8080",
     "http://127.0.0.1:8080",
     "http://localhost:3000",
